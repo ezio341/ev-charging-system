@@ -1,0 +1,184 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "mobile": {
+   "width": 320,
+   "height": 700,
+   "navH": 56,
+   "scrollHeight": 10671,
+   "screens": 15.24,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero hero--triptych bg-field is-still is-entered",
+     "top": 0,
+     "h": 700,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "station",
+     "cls": "section",
+     "top": 700,
+     "h": 1971,
+     "hScreens": 2.82,
+     "offGrid": 571,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 700
+      },
+      {
+       "file": "mobile-sec-02-b.jpg",
+       "scrollY": 1400
+      },
+      {
+       "file": "mobile-sec-02-c.jpg",
+       "scrollY": 1971
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "sync",
+     "cls": "section statement",
+     "top": 2671,
+     "h": 1324,
+     "hScreens": 1.89,
+     "offGrid": 624,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 2671
+      },
+      {
+       "file": "mobile-sec-03-b.jpg",
+       "scrollY": 3295
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "driver",
+     "cls": "section",
+     "top": 3995,
+     "h": 1116,
+     "hScreens": 1.59,
+     "offGrid": 416,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 3995
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 4411
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "display",
+     "cls": "section ground-surface bg-dusk",
+     "top": 5110,
+     "h": 941,
+     "hScreens": 1.34,
+     "offGrid": 241,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 5110
+      },
+      {
+       "file": "mobile-sec-05-b.jpg",
+       "scrollY": 5351
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "system",
+     "cls": "section g2",
+     "top": 6051,
+     "h": 2399,
+     "hScreens": 3.43,
+     "offGrid": 299,
+     "tiles": [
+      {
+       "file": "mobile-sec-06-a.jpg",
+       "scrollY": 6051
+      },
+      {
+       "file": "mobile-sec-06-b.jpg",
+       "scrollY": 6751
+      },
+      {
+       "file": "mobile-sec-06-c.jpg",
+       "scrollY": 7451
+      },
+      {
+       "file": "mobile-sec-06-d.jpg",
+       "scrollY": 7750
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "questions",
+     "cls": "section",
+     "top": 8450,
+     "h": 1344,
+     "hScreens": 1.92,
+     "offGrid": 644,
+     "tiles": [
+      {
+       "file": "mobile-sec-07-a.jpg",
+       "scrollY": 8450
+      },
+      {
+       "file": "mobile-sec-07-b.jpg",
+       "scrollY": 9094
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "footer",
+     "id": "contact",
+     "cls": "footer closing footer--statement",
+     "top": 9795,
+     "h": 876,
+     "hScreens": 1.25,
+     "offGrid": 176,
+     "tiles": [
+      {
+       "file": "mobile-sec-08-a.jpg",
+       "scrollY": 9795
+      },
+      {
+       "file": "mobile-sec-08-b.jpg",
+       "scrollY": 9971
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-19T17:06:51.731Z"
+}

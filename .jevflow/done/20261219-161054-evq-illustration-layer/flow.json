@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "title": "EVQ illustration layer on site",
+ "goal": "check the artifact again, I have updated it",
+ "mode": "enforce",
+ "phases": [
+  {
+   "id": "scenes",
+   "name": "Bring the updated illustration kit and scenes into the site",
+   "done_when": "the design system's car, charger and scenes are React components used in the hero, the sync section and the driver section, and the site builds",
+   "check": "test -f src/ui/Scene.jsx && grep -q QueueScene src/App.jsx && ls dist/app/*.js",
+   "depends_on": []
+  },
+  {
+   "id": "verify",
+   "name": "Check the built page",
+   "done_when": "the queue store self-check passes and the built bundle carries the scenes",
+   "check": "node src/store.js && grep -q il-car dist/app/*.js",
+   "depends_on": ["scenes"]
+  }
+ ]
+}

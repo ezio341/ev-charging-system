@@ -1,0 +1,286 @@
+/* Page CSS: only what sits inside a visual and the kit lacks (the kit's system.css carries the page). */
+
+/* browser surfaces, from the palette */
+::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transparent; }
+
+/* the hero's lit frame (hero--collage): the page's sky ground with one soft light, as the kit's recipe draws it */
+.hero__art { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg); }
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+/* the window: the live Station App, cut by the frame's right and bottom edges; its own right margin keeps the cut in
+   empty ground (--ly-cut-room), never through a status */
+.hero__art > .ly-piece--main > div > .q-app { margin-top: 0; }
+.hero__art .q-app__bar, .hero__art .q-pane { padding-right: var(--ly-cut-room); }
+/* a desk: the queue alone (the chargers wait for #station), the window running on until the frame's bottom edge cuts
+   it; its own box ends --ly-cut under the frame's foot, so the frame makes the cut and the window still ends on the
+   first screen. The rows stop above the card, never under it (sections-library: "never over the list"): the frame's
+   foot is the screen's height less 64px, the card stands 222px over it, and the rows start 330px down (56px each from
+   1280; 342px and two-line, 73px, below), so each screen height keeps the whole rows that end above the card.
+   A tablet shows the queue and its chargers, cut by the frame's foot; a phone keeps the queue alone, three rows, so no
+   line of the window is cut away there. The strip and the alert wait for #station. */
+@media (max-width: 639px) { .hero__art .q-pane--chargers, .hero__art .q-row:nth-child(n+4) { display: none; } }
+.hero__art :is(.q-kpis, .q-alert) { display: none; }
+@media (min-width: 1024px) {
+  .hero__art .q-pane--chargers { display: none; }
+  .hero__art .q-pane--queue .q-row:nth-child(n) { display: grid; }
+  .hero__art .q-app__body { grid-template-rows: minmax(0, 1fr); }
+  .hero__art > .ly-piece--main { bottom: calc(-1 * var(--ly-cut)); }
+  .hero__art > .ly-piece--main > div, .hero__art > .ly-piece--main > div > .q-app { height: 100%; }
+}
+@media (min-width: 1280px) { .hero__art .q-pane--queue .q-row:nth-child(n+9) { display: none; } }
+@media (min-width: 1280px) and (max-height: 1073px) { .hero__art .q-pane--queue .q-row:nth-child(n+8) { display: none; } }
+@media (min-width: 1280px) and (max-height: 1017px) { .hero__art .q-pane--queue .q-row:nth-child(n+7) { display: none; } }
+@media (min-width: 1280px) and (max-height: 961px) { .hero__art .q-pane--queue .q-row:nth-child(n+6) { display: none; } }
+@media (min-width: 1280px) and (max-height: 905px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
+@media (min-width: 1280px) and (max-height: 849px) { .hero__art .q-pane--queue .q-row:nth-child(n+4) { display: none; } }
+@media (min-width: 1280px) and (max-height: 793px) { .hero__art .q-pane--queue .q-row:nth-child(n+3) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .hero__art .q-pane--queue .q-row:nth-child(n+6) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 1002px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 929px) { .hero__art .q-pane--queue .q-row:nth-child(n+4) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 856px) { .hero__art .q-pane--queue .q-row:nth-child(n+3) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 783px) { .hero__art .q-pane--queue .q-row:nth-child(n+2) { display: none; } }
+/* the small card over the window's lower-left corner, on the window's own left line (so it lies on the window, never
+   half off its pane): a car charging, its three readouts (a desk wide and tall enough; on a tablet or a phone, or a
+   laptop under 730px, the window is the picture) */
+.hero__art > .ly-piece--note { left: var(--s-8); bottom: var(--s-6); width: 300px; z-index: 2; }
+.hero-card { display: grid; overflow: hidden; background: var(--q-surface-raised); border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-lg); }
+.hero-card__scene { height: 186px; background: var(--q-surface); }
+.il-chip-i { fill: none; stroke: var(--q-primary-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* each call re-mounts the readout chips (keyed by the ticket served): the finished card holds 1.8 s, then the chips
+   arrive 0.7 s apart (Plugged in, 108 kW, 64%); the energy runs while the queue runs. Under reduced motion the card is still. */
+@keyframes hc-out { to { opacity: 0; } }
+@keyframes hc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__art[data-live] .hc-r { animation: hc-out 1ms linear 1.8s forwards, hc-in .2s ease calc(2.18s + var(--i, 0) * .7s) forwards; }
+  .hero__art[data-run] .il-flow { animation: il-flow 3.2s linear infinite; }
+}
+/* the one control: pauses the queue (and with it every motion in the frame), or runs it */
+.q-pause { position: absolute; z-index: 3; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px;
+  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); border-radius: 999px; background: var(--surface); color: var(--ink);
+  font: 500 14px/1 var(--font-text); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.q-pause:hover { border-color: color-mix(in oklab, var(--ink) 32%, transparent); }
+.q-pause:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.q-pause .q-i { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+@media (max-width: 1023px), (max-height: 729px) { .hero__art > .ly-piece--note { display: none; } }
+@media (max-width: 1023px) {
+  .hero__art > .ly-piece--main { top: 64px; }
+  .q-pause { height: 44px; top: 10px; right: 10px; }
+}
+/* the nav has no button: its words end on the .wrap's right line (SR-6) */
+@media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
+@media (max-width: 639px) { .hero__art > .ly-piece--main { top: 64px; } .hero__proof, .q-pause { font-size: 16px; } }
+@media (max-width: 359px) { .hero__art { min-height: 120px; } }
+
+/* the statement: its headline set large for the liquid-type moment, the three screens under it */
+.sync-head { max-width: none; }
+/* the queue as cars beside the line, right-aligned and only as tall as the screen leaves */
+.il-scene--queue > svg.il { height: clamp(80px, 11svh, 140px); }
+
+.q-trio { margin-top: var(--s-6); }
+.q-trio .q-row { min-height: 48px; }
+
+/* #journey (pinned-chapters): each chapter's picture is the driver's phone at that step beside the session scene,
+   on the lit ground. The phone is drawn whole at a scale by the picture's height (a size container, 618px phone),
+   so it is the same picture in the live frame and in the resting rows; the scene bleeds off the right edge.
+   A phone screen shows the scene alone: a whole phone in a 16:9 picture would be too small to read. */
+#journey .jr-vis { container-type: size; display: flex; align-items: center; justify-content: flex-start; gap: var(--s-4); padding-right: 0; }
+#journey .jr-phone { flex: none; zoom: .64; }
+#journey .jr-vis > .il-scene--session { flex: 1 1 0; min-width: 0; height: 62%; container-type: inline-size; }
+/* the picture is the charge loop's pause host (its disc in the picture's corner), so the scene keeps no band for it */
+#journey .jr-vis > .il-scene--session { --m-safe: 0px; }
+/* the waiting car (join) runs out of the scene's left edge and tucks under the phone, which stands above the scene; on a
+   phone, with no phone drawn, it runs off the picture's own edge. At the charger the car stands whole (viewBox 456 wide). */
+#journey .jr-phone { position: relative; z-index: 1; }
+/* static rows put the phone inside its step, where the kit inks every step p: the ticket's line keeps its own colour */
+#journey .q-ticket p { color: #9FB0BD; }
+#journey .jr-vis > .il-scene--session > svg { overflow: visible; }
+@container (max-height: 400px) { #journey .jr-phone { zoom: .55; } }
+@container (max-height: 340px) { #journey .jr-phone { zoom: .45; } }
+@container (max-height: 280px) { #journey .jr-phone { zoom: .37; } }
+@container (max-height: 230px) { #journey .jr-phone { zoom: .3; } }
+@container (max-height: 190px) { #journey .jr-phone { zoom: .25; } }
+/* a readout keeps 11px or more: from 640, under 360px of scene it goes (a phone draws the step closer instead) */
+@media (min-width: 640px) { @container (max-width: 359px) { #journey .il-scene--session .il-readout { display: none; } } }
+@media (min-width: 640px) { #journey:not(.is-live) .jr-vis { max-height: 30svh; } }
+/* resting (a phone or a tablet) the chapters take two screens exactly, as the live section does (SR-2) */
+@media (max-width: 1023px) { main > #journey:not(.is-live) { min-height: calc(2 * 100lvh); display: flex; flex-direction: column; justify-content: center; } }
+/* live, a chapter's picture that is not on screen leaves the tab order once it has faded (its pause disc included) */
+@media screen {
+  #journey.is-live .mo-pc__visual { transition: opacity 480ms ease, transform 900ms cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+  #journey.is-live .mo-pc__visual:not(.is-on) { visibility: hidden; transition-delay: 0s, 0s, 480ms; }
+}
+/* a phone: the moment's own 16:9 still under each step, the phone screen at the left (it runs off the picture's foot)
+   beside the scene, which a phone draws closer (SessionScene) so its car fills half the scene and its readout reads */
+@media (max-width: 639px) {
+  #journey .jr-vis { aspect-ratio: 16 / 9; height: auto; padding: var(--s-3) 0 0 var(--s-3); align-items: flex-start; gap: var(--s-2); }
+  #journey .jr-phone { zoom: .36; }
+  #journey .jr-vis > .il-scene--session { height: 100%; }
+}
+@media (max-width: 359px) { #journey .jr-phone { zoom: .24; } }
+
+/* the display on the page's one effect ground */
+.display-frame { margin-top: var(--s-6); padding: var(--s-7); }
+/* 790px: the next tickets (96 of 1920) stay under 40px, so only the serving number reads as large as a heading (SR-5) */
+.display-frame > .q-display { width: min(100%, 790px); }
+@media (max-width: 639px) { .display-frame { padding: var(--s-4); } }
+
+/* the Station App: on a desk it fills what the heading leaves and its panes fade at their foot; under 1024px it is
+   drawn whole, its crop the frame round it (.q-crop: a fragment run out through its panel's edge, under a fade) */
+.q-crop { display: contents; }
+.q-crop > .q-app { flex: 1 1 0; min-height: 0; }
+@media (max-width: 1023px) {
+  .q-crop { display: flex; flex-direction: column; position: relative; margin-top: var(--s-7); overflow: hidden; background: var(--q-bg);
+    border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-lg); }
+  .q-crop > .q-app { flex: none; margin-top: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  .q-crop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--q-bg)); pointer-events: none; }
+}
+@media (max-width: 639px) { #station { --hm: 2; } }
+
+/* #overview (the driver's side) and #operations (the station's): three cards a row, one screen each; every picture fills its panel */
+:is(#overview, #operations) .panel { --p-h: 300px; }
+:is(#overview, #operations) .panel > :is(.il-scene, .q-fig) { position: absolute; inset: 0; }
+:is(#overview, #operations) .q-fig--sheet > p { color: var(--q-text); }
+/* the receipt: a raised fragment in the panel, its rows arriving 0.7 s apart (layout.js [data-ly-steps]) */
+:is(#overview, #operations) .panel > .q-fig--receipt { inset: var(--s-5); width: auto; }
+/* the notification over the car, and the fault card beside its charger */
+:is(#overview, #operations) .q-note-card { position: absolute; z-index: 1; top: var(--s-4); left: var(--s-4); right: var(--s-4); }
+:is(#overview, #operations) .panel > .q-note-card ~ .il-scene { top: 84px; }
+:is(#overview, #operations) .panel > .q-fig--fault { inset: 0 104px 0 var(--s-4); width: auto; height: fit-content; margin-block: auto; padding: var(--s-4); gap: var(--s-2); }
+:is(#overview, #operations) .panel > .il-fault { position: absolute; right: 24px; bottom: var(--s-4); width: 64px; height: auto; }
+/* three across from 1024 (the pictures are made for a 300px panel, so the kit's 1024-1279 two-up rule for span-4
+   panels is not needed); text beside the panel from 640 to 1023 (the kit's collage demo); stacked on a phone */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :is(#overview, #operations) .grid > .card.span-4 { grid-column: auto / span 4; }
+  /* a 272px card: the fault card's words at 14px beside a slimmer pillar */
+  :is(#overview, #operations) .panel > .q-fig--fault { inset: 0 76px 0 var(--s-3); padding: var(--s-3); font-size: 14px; }
+  :is(#overview, #operations) .q-fig--fault .q-fig__sub { font-size: 12px; line-height: 16px; }
+  :is(#overview, #operations) .q-fig--fault .q-fig__btns span { height: 32px; }
+  :is(#overview, #operations) .panel > .il-fault { right: var(--s-4); width: 52px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  :is(#overview, #operations) .grid > .card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
+  :is(#overview, #operations) .grid > .card > :not(.panel) { grid-column: 1; }
+  :is(#overview, #operations) .grid > .card > .panel { grid-column: 2; grid-row: 1 / span 4; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
+}
+/* a tablet and a phone keep all three cards of each section; on a phone each section stays within two screens (the
+   driver's three panels a little shorter, the receipt closer to its panel's edge), and the fault card's three ways out,
+   under a two-line alert, take a taller panel */
+@media (max-width: 639px) {
+  #overview .panel { --p-h: 288px; }
+  #overview .panel > .q-fig--receipt { inset: var(--s-4); }
+  :is(#overview, #operations) .card:has(.q-fig--fault) .panel { --p-h: 360px; }
+}
+@media (max-width: 359px) { :is(#overview, #operations) .panel > :is(.q-fig--receipt, .q-fig--fault) { padding-inline: var(--s-3); font-size: 14px; } :is(#overview, #operations) .panel > .q-fig--fault { right: 96px; } }
+
+/* the close word is set at .86 line height: its glyphs rise above the line box, so it is not clipped */
+.close__word { overflow: visible; }
+
+/* touch sizes: the tabs, text links, the bar's name and the footer's links are 44px targets (the kit does
+   this under 640; a tablet is touch too); above that at least 24px */
+@media (max-width: 1023px) {
+  .nav__logo, .link { min-height: 44px; }
+  .footer ul:has(> li > a) { gap: 0; }
+  :is(.footer ul, .footer__legal) a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+}
+@media (min-width: 1024px) {
+  .nav__logo { min-height: 24px; }
+  :is(.footer ul, .footer__legal) a:not(.btn) { display: inline-flex; align-items: center; min-height: 24px; }
+}
+/* page text on a phone is 16px */
+@media (max-width: 639px) {
+  footer.footer .footer__col h3, footer .footer__col a, footer .footer__legal { font-size: 16px; }
+}
+
+/* a tablet: the queue across the row (its rows on one line), the display and the phone's notice two-up under it */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .q-trio > .q-piece { grid-column: auto / span 6; min-height: 0; }
+  .q-trio > .q-piece:first-child { grid-column: 1 / -1; }
+}
+/* a short laptop screen (1024x768): each section still one screen (or two) */
+@media (min-width: 640px) and (max-height: 799px), (min-width: 640px) and (max-width: 1023px) and (max-height: 1099px) { .il-scene--queue { display: none; } }
+@media (min-width: 1024px) and (max-height: 860px) {
+  /* the cards' row takes what the heading leaves of the screen, and each panel grows into it from 200px */
+  :is(#overview, #operations) .panel { --p-h: 200px; }
+  :is(#overview, #operations) > .wrap > .grid { flex: 1 0 auto; }
+  .display-frame { padding: var(--s-5); }
+  .display-frame > .q-display { width: min(100%, 800px, calc((100svh - 436px) * 16 / 9)); }
+}
+
+/* the display section holds a screen like every other (the kit's bg-dusk asks only 88svh by default) */
+#display { --g-screen: 100svh; }
+
+/* the questions two-up where a half column would run past the screen: a tablet, and a short laptop screen
+   (the road beside the heading there) */
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
+  #questions .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
+  /* two-up rows start level: both first answers open the list, and a short item does not spread to its neighbour's height */
+  #questions .faq > .faq__item { align-content: start; }
+  #questions .faq > .faq__item:nth-child(2) { padding-top: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
+  #questions .split-col { display: contents; }
+  #questions .section-head { grid-column: 1 / span 6; }
+  #questions .road-panel { grid-column: 7 / -1; margin-top: 0; }
+  #questions .faq { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
+  /* three across, the road in the sixth cell */
+  #questions .faq { display: contents; }
+  #questions .grid--top { row-gap: 0; }
+  #questions .section-head { grid-column: 1 / -1; margin-bottom: var(--s-6); }
+  #questions .faq > .faq__item { grid-column: span 4; padding: 0 0 var(--s-4); }
+  #questions .road-panel { grid-column: span 4; order: 1; align-self: end; }
+  /* the line beside the three screens takes the row when the cars are hidden; the three screens closer */
+  .sync-sub > p { grid-column: 1 / -1; }
+  .q-trio { margin-top: var(--s-5); }
+  .q-trio .q-row { min-height: 44px; padding-block: 6px; }
+  .q-trio > .q-piece { padding: 20px; min-height: 0; }
+  .display-frame { padding: var(--s-4); }
+  .display-frame > .q-display { width: min(100%, 800px, calc((100svh - 536px) * 16 / 9)); }
+}
+
+/* a phone: every section one screen or two exactly (SR-2), each sized at least by the kit's lvh screens: one past a
+   screen takes two, its words and visual from the top. The design system keeps four cards, then three under 360 px:
+   the confirm sheet, then the units, go first (each is also on the Station App and the driver's phone above). */
+@media (max-width: 639px) {
+  #sync, #overview, #operations { --hm: 2; }
+  /* the questions grow with their list (the kit's grown phone section): two fixed screens left a blank one above the road */
+  #questions { --hm: 1; }
+  /* the display whole in what its words leave of one screen: the serving number and the charger tiles its words
+     name, no line cut (the waiting tickets are on the Station App above) */
+  #display .display-frame { flex: 1 0 auto; margin-top: var(--s-5); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  #display .q-d__next { display: none; }
+}
+@media (max-width: 359px) {
+  #display { --g-screen: 200lvh; }
+}
+/* a phone: the closing and the footer in one screen (SR-2): the gap between them and the top padding
+   one step closer, the heading still clear of the 56px bar */
+@media (max-width: 639px) {
+  footer.closing { padding-top: 72px; }
+  footer.closing > .wrap { row-gap: var(--s-5); }
+}
+@media (max-width: 359px) { footer.closing { --hm: 2; } }
+/* a phone: the road closes the questions at the section's foot, so the list and the closing keep the page's one gap */
+@media (max-width: 639px) {
+  #questions .grid--top { flex: 1 0 auto; display: flex; flex-direction: column; gap: 0; }
+  #questions .split-col { display: contents; }
+  #questions .faq { order: 1; margin-bottom: var(--s-6); }
+  #questions .road-panel { order: 2; margin-top: auto; }
+}
+/* the display's words and frame from the top of its screen, as every other section (the kit centres a ground's content) */
+#display { align-content: start; }
+/* the road in a panel (the kit's picture ground, as the system's figures): drawn large, sliced to the panel and
+   bleeding off its right edge, its foot on the last answer's line; the pause disc sits inside it */
+#questions .road-panel { position: relative; overflow: hidden; height: var(--p-h); --p-h: clamp(160px, 28svh, 300px); margin-bottom: var(--s-5); border-radius: var(--r-lg); }
+#questions .road-panel > .il-scene { position: absolute; inset: 0; }
+#questions .road-panel > .il-scene > svg.il { width: 100%; height: 100%; display: block; }
+/* a phone or a tablet: a strip of the road (canopy, chargers, the charging car whole), never stretched to the section's foot */
+@media (max-width: 1023px) { #questions .road-panel { --p-h: 160px; margin-bottom: 0; flex: none; } }
+@media (max-width: 359px) { #questions .road-panel { --p-h: 160px; } }
+
+/* a section an in-page link glided to holds the focus only as the keyboard's starting point: no ring round it */
+:is(main, main > section)[tabindex="-1"]:focus-visible { outline: none; }

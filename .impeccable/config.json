@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-19T16:21:02.347Z",
+        "reason": "agent: public/assets is the taste-skill kit copied untouched (its effects gallery demo), not this site's own type; the kit must never be edited"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "public/assets/starter.html"
+        ],
+        "createdAt": "2026-12-19T16:21:02.363Z",
+        "reason": "agent: starter.html is the taste-skill kit's template fixture copied untouched, not a page this site ships; the kit must never be edited"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "public/assets/components/fx-stat/component.css"
+        ],
+        "createdAt": "2026-12-19T18:40:18.539Z",
+        "reason": "agent: fx-stat is a taste-skill kit component copied untouched and not used by this page (no reference in src or index.html); the kit must never be edited"
+      }
+    ]
+  }
+}

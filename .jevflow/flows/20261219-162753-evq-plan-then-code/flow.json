@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "title": "EVQ site: Fable plans, Opus codes",
+ "goal": "wait, use Fable to plan it, then opus to code",
+ "mode": "enforce",
+ "phases": [
+  {
+   "id": "plan",
+   "name": "Fable writes the plan and hands it to the Opus executor",
+   "done_when": "the plan is written as PLAN.md in the project root and sent to the Opus agent, which is the only one editing source",
+   "check": "test -s PLAN.md",
+   "depends_on": []
+  },
+  {
+   "id": "responsive",
+   "name": "Opus: responsive pass at seven sizes",
+   "done_when": "the page is shot at 320, 390, 768, 820, 1024, 1280 and 1440 and every responsive assertion passes at every size",
+   "check": "test -d shots/tiles-320 && test -d shots/tiles-1280 && node -e \"const r=require('./.taste-skill/responsive.json');process.exit(r.ok===true?0:1)\"",
+   "depends_on": ["plan"]
+  },
+  {
+   "id": "interactions",
+   "name": "Opus: prove the interactions on the built page",
+   "done_when": "Call next, Auto-call, Validate, Start session, the driver tabs, the nav panel, the moment, the effect and the diagram all work in headless Chrome with no console errors",
+   "check": "node -e \"const r=require('./.taste-skill/interactions.json');process.exit(r.ok===true?0:1)\"",
+   "depends_on": ["plan"]
+  },
+  {
+   "id": "gate",
+   "name": "Opus: fix the checker findings and run the finish gate",
+   "done_when": "the gate has been run by hand and no finding is left open",
+   "check": "test -f public/share.jpg && node -e \"const g=require('./.taste-skill/gate.json');process.exit(g.round>=1&&(g.open||[]).length===0?0:1)\"",
+   "depends_on": ["responsive", "interactions"]
+  },
+  {
+   "id": "review",
+   "name": "Fable reviews Opus's work against the screenshots",
+   "done_when": "Fable has read the executor's report and the final tiles and written its verdict",
+   "check": "test -s .taste-skill/REVIEW.md",
+   "depends_on": ["gate"]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EVQ: charging queue software for EV stations</title>
+<meta name="description" content="EVQ runs one charging queue across the driver's phone, the operator's Station App and a public Queue Display.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EVQ: charging queue software for EV stations">
+<meta property="og:description" content="One charging queue on the driver's phone, the Station App and the Queue Display.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f7fa">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Manrope and JetBrains Mono are the page's dealt pairing; Inter is the EVQ apps' own face, used only inside the product UI -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f4f7fa; --p-surface: #ffffff; --p-ink: #17212b; --p-muted: #5e6d78;
+  --p-accent: #20c997; --p-accent-ink: #111111; --p-action: #17212b; --p-action-ink: #f4f7fa;
+  --p-inv-bg: #17212b; --p-inv-surface: #242d37; --p-inv-ink: #f4f7fa; --p-inv-muted: #989ea5;
+  --p-inv-accent: #20c997; --p-inv-accent-ink: #111111; --p-inv-action: #20c997; --p-inv-action-ink: #111111;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+<!-- The app renders into <body> synchronously, then the kit's modules run on its markup: module scripts run in
+     document order, so main.jsx stays first. They sit in <head> because React owns every child of <body>. -->
+<script type="module" src="/src/main.jsx"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/diagrams/mount.js"></script>
+</head>
+<body></body>
+</html>
