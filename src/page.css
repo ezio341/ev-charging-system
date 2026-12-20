@@ -24,7 +24,7 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
    line of the window is cut away there. The strip and the alert wait for #station. */
 @media (max-width: 639px) { .hero__art .q-pane--chargers, .hero__art .q-row:nth-child(n+4) { display: none; } }
 .hero__art :is(.q-kpis, .q-alert) { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape) {
   .hero__art .q-pane--chargers { display: none; }
   .hero__art .q-pane--queue .q-row:nth-child(n) { display: grid; }
   .hero__art .q-app__body { grid-template-rows: minmax(0, 1fr); }
@@ -38,14 +38,14 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 @media (min-width: 1280px) and (max-height: 905px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
 @media (min-width: 1280px) and (max-height: 849px) { .hero__art .q-pane--queue .q-row:nth-child(n+4) { display: none; } }
 @media (min-width: 1280px) and (max-height: 793px) { .hero__art .q-pane--queue .q-row:nth-child(n+3) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) {
   .hero__art > .ly-piece--note { bottom: var(--s-4); transform: scale(.85); transform-origin: left bottom; }
   .hero__art .q-row { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: none; row-gap: 0; padding-block: 0; }
   .hero__art .q-row > * { grid-area: auto; }
   .hero__art .q-row__sub { display: none; }
   .hero__art .q-pane--queue .q-row:nth-child(n+9) { display: none; }
 }
-@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 1040px) { .hero__art .q-pane--queue .q-row:nth-child(n+8) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 1040px) and (orientation: landscape) { .hero__art .q-pane--queue .q-row:nth-child(n+8) { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 984px) { .hero__art .q-pane--queue .q-row:nth-child(n+7) { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 928px) { .hero__art .q-pane--queue .q-row:nth-child(n+6) { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 872px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
@@ -73,8 +73,8 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 .q-pause:hover { border-color: color-mix(in oklab, var(--ink) 32%, transparent); }
 .q-pause:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .q-pause .q-i { width: 14px; height: 14px; fill: currentColor; stroke: none; }
-@media (max-width: 1023px), (max-height: 729px) { .hero__art > .ly-piece--note { display: none; } }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-height: 729px), (orientation: portrait) { .hero__art > .ly-piece--note { display: none; } }
+@media (max-width: 1023px), (orientation: portrait) {
   .hero__art > .ly-piece--main { top: 64px; }
   .q-pause { height: 44px; top: 10px; right: 10px; }
 }
@@ -96,7 +96,9 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
    so it is the same picture in the live frame and in the resting rows; the scene bleeds off the right edge.
    A phone screen shows the scene alone: a whole phone in a 16:9 picture would be too small to read. */
 #journey .jr-vis { container-type: size; display: flex; align-items: center; justify-content: flex-start; gap: var(--s-4); padding-right: 0; }
-#journey .jr-phone { flex: none; zoom: .64; }
+/* the phone is scaled by --s with a transform (iOS Safari's zoom scales boxes, not text); its box is the scaled 300x618 */
+#journey .jr-phone { --s: .64; flex: none; width: calc(300px * var(--s)); height: calc(618px * var(--s)); }
+#journey .jr-phone > .q-phone { transform: scale(var(--s)); transform-origin: 0 0; }
 #journey .jr-vis > .il-scene--session { flex: 1 1 0; min-width: 0; height: 62%; container-type: inline-size; }
 /* the picture is the charge loop's pause host (its disc in the picture's corner), so the scene keeps no band for it */
 #journey .jr-vis > .il-scene--session { --m-safe: 0px; }
@@ -106,11 +108,11 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* static rows put the phone inside its step, where the kit inks every step p: the ticket's line keeps its own colour */
 #journey .q-ticket p { color: #9FB0BD; }
 #journey .jr-vis > .il-scene--session > svg { overflow: visible; }
-@container (max-height: 400px) { #journey .jr-phone { zoom: .55; } }
-@container (max-height: 340px) { #journey .jr-phone { zoom: .45; } }
-@container (max-height: 280px) { #journey .jr-phone { zoom: .37; } }
-@container (max-height: 230px) { #journey .jr-phone { zoom: .3; } }
-@container (max-height: 190px) { #journey .jr-phone { zoom: .25; } }
+@container (max-height: 400px) { #journey .jr-phone { --s: .55; } }
+@container (max-height: 340px) { #journey .jr-phone { --s: .45; } }
+@container (max-height: 280px) { #journey .jr-phone { --s: .37; } }
+@container (max-height: 230px) { #journey .jr-phone { --s: .3; } }
+@container (max-height: 190px) { #journey .jr-phone { --s: .25; } }
 /* a readout keeps 11px or more: from 640, under 360px of scene it goes (a phone draws the step closer instead) */
 @media (min-width: 640px) { @container (max-width: 359px) { #journey .il-scene--session .il-readout { display: none; } } }
 @media (min-width: 640px) { #journey:not(.is-live) .jr-vis { max-height: 30svh; } }
@@ -125,10 +127,14 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
    beside the scene, which a phone draws closer (SessionScene) so its car fills half the scene and its readout reads */
 @media (max-width: 639px) {
   #journey .jr-vis { aspect-ratio: 16 / 9; height: auto; padding: var(--s-3) 0 0 var(--s-3); align-items: flex-start; gap: var(--s-2); }
-  #journey .jr-phone { zoom: .36; }
+  #journey .jr-phone { --s: .36; }
   #journey .jr-vis > .il-scene--session { height: 100%; }
 }
-@media (max-width: 359px) { #journey .jr-phone { zoom: .24; } }
+@media (max-width: 359px) { #journey .jr-phone { --s: .24; } }
+/* live from 1024 to 1279 the kit's system.css grows a section's .wrap to the section (flex 1 0 auto), which stretched
+   the sticky stage to both screens: it never stuck and its centred content opened on a blank screen. The stage keeps
+   the moment's one screen. */
+main > #journey.is-live > .mo-pc__grid { flex: none; }
 
 /* the display on the page's one effect ground */
 .display-frame { margin-top: var(--s-6); padding: var(--s-7); }
@@ -161,7 +167,7 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 :is(#overview, #operations) .panel > .il-fault { position: absolute; right: 24px; bottom: var(--s-4); width: 64px; height: auto; }
 /* three across from 1024 (the pictures are made for a 300px panel, so the kit's 1024-1279 two-up rule for span-4
    panels is not needed); text beside the panel from 640 to 1023 (the kit's collage demo); stacked on a phone */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) {
   :is(#overview, #operations) .grid > .card.span-4 { grid-column: auto / span 4; }
   /* a 272px card: the fault card's words at 14px beside a slimmer pillar */
   :is(#overview, #operations) .panel > .q-fig--fault { inset: 0 76px 0 var(--s-3); padding: var(--s-3); font-size: 14px; }
@@ -169,7 +175,7 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
   :is(#overview, #operations) .q-fig--fault .q-fig__btns span { height: 32px; }
   :is(#overview, #operations) .panel > .il-fault { right: var(--s-4); width: 52px; }
 }
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait) {
   :is(#overview, #operations) .grid > .card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
   :is(#overview, #operations) .grid > .card > :not(.panel) { grid-column: 1; }
   :is(#overview, #operations) .grid > .card > .panel { grid-column: 2; grid-row: 1 / span 4; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
@@ -211,7 +217,7 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 }
 
 /* a tablet: the queue across the row (its rows on one line), the display and the phone's notice two-up under it */
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait) {
   .q-trio > .q-piece { grid-column: auto / span 6; min-height: 0; }
   .q-trio > .q-piece:first-child { grid-column: 1 / -1; }
 }
@@ -297,3 +303,27 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* a phone or a tablet: a strip of the road (canopy, chargers, the charging car whole), never stretched to the section's foot */
 @media (max-width: 1023px) { #questions .road-panel { --p-h: 160px; margin-bottom: 0; flex: none; } }
 @media (max-width: 359px) { #questions .road-panel { --p-h: 160px; } }
+/* a tall tablet or desk screen: the road drawn taller, so the questions still fill their screen */
+@media (min-width: 640px) and (max-width: 1023px) { #questions .road-panel { --p-h: clamp(160px, 30svh, 360px); } #questions .section-head { align-self: start; } }
+@media (min-width: 1280px) and (min-height: 960px) { #questions .road-panel { --p-h: clamp(300px, 40svh, 480px); } }
+
+/* a tall upright screen from 1024 (an iPad Pro, 1024x1366): every breakpoint above is by width, so the desk's side-by-side
+   compositions would fill half of each screen. Here the page takes the tablet's: the hero's words across the top and the
+   window wide under them (the kit's tablet collage), the overview cards one a row with the text beside the panel, the
+   three screens' queue across the row; the journey's words over its picture, which takes the width. */
+@media (min-width: 1024px) and (orientation: portrait) {
+  .hero--collage .hero__grid { display: flex; flex-direction: column; align-items: stretch; }
+  .hero__art { height: auto; flex: 1 1 0; min-height: 220px; margin-top: var(--s-6); }
+  .hero__art > .ly-piece--main { left: var(--s-6); width: calc(100% - var(--s-6) + var(--ly-cut)); }
+  main > #journey.is-live > .mo-pc__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+  /* the questions: the heading beside the list, and the road across the row under both, drawn as tall as the list leaves */
+  #questions .split-col { display: contents; }
+  #questions .section-head { grid-column: 1 / span 5; grid-row: 1; }
+  #questions .faq { grid-column: 7 / -1; grid-row: 1 / span 2; }
+  #questions .road-panel { grid-column: 1 / -1; grid-row: 3; --p-h: clamp(300px, 30svh, 480px); margin: var(--s-6) 0 0; }
+  /* the display on a taller stage; the overview's panels 4px shorter, so each section stays one screen */
+  .display-frame { padding-block: var(--s-8); }
+  :is(#overview, #operations) .panel { --p-h: 296px; }
+}
+/* the journey's picture on a tall screen: the phone drawn larger where the picture has the height */
+@container (min-height: 560px) { #journey .jr-phone { --s: .8; } }
