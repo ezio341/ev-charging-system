@@ -273,7 +273,6 @@ export default function App() {
             <div className="footer__legal">
               <span>&copy; 2026 EVQ</span>
               <LangLink className="footer__lang" long />
-              <div className="socials" />
             </div>
           </div>
         </div>

@@ -5,8 +5,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 12089,
-   "screens": 14.32,
+   "scrollHeight": 12104,
+   "screens": 14.34,
    "sections": [
     {
      "n": 1,
@@ -166,13 +166,17 @@
      "id": "",
      "cls": "footer closing footer--statement",
      "top": 11245,
-     "h": 844,
-     "hScreens": 1,
-     "offGrid": 0,
+     "h": 859,
+     "hScreens": 1.02,
+     "offGrid": 15,
      "tiles": [
       {
        "file": "mobile-sec-09-a.jpg",
        "scrollY": 11245
+      },
+      {
+       "file": "mobile-sec-09-b.jpg",
+       "scrollY": 11260
       }
      ]
     }
@@ -180,5 +184,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-20T13:24:49.763Z"
+ "at": "2026-12-20T14:35:34.855Z"
 }
