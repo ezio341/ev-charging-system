@@ -5,8 +5,8 @@
    "width": 320,
    "height": 700,
    "navH": 56,
-   "scrollHeight": 12182,
-   "screens": 17.4,
+   "scrollHeight": 12543,
+   "screens": 17.92,
    "sections": [
     {
      "n": 1,
@@ -112,11 +112,11 @@
      "n": 6,
      "tag": "section",
      "id": "overview",
-     "cls": "section g2",
+     "cls": "section",
      "top": 6406,
-     "h": 3109,
-     "hScreens": 4.44,
-     "offGrid": 309,
+     "h": 1699,
+     "hScreens": 2.43,
+     "offGrid": 299,
      "tiles": [
       {
        "file": "mobile-sec-06-a.jpg",
@@ -128,55 +128,71 @@
       },
       {
        "file": "mobile-sec-06-c.jpg",
-       "scrollY": 7806
-      },
-      {
-       "file": "mobile-sec-06-d.jpg",
-       "scrollY": 8506
-      },
-      {
-       "file": "mobile-sec-06-e.jpg",
-       "scrollY": 8815
+       "scrollY": 7405
       }
      ]
     },
     {
      "n": 7,
      "tag": "section",
-     "id": "questions",
+     "id": "operations",
      "cls": "section",
-     "top": 9515,
-     "h": 1266,
-     "hScreens": 1.81,
-     "offGrid": 566,
+     "top": 8105,
+     "h": 1771,
+     "hScreens": 2.53,
+     "offGrid": 371,
      "tiles": [
       {
        "file": "mobile-sec-07-a.jpg",
-       "scrollY": 9515
+       "scrollY": 8105
       },
       {
        "file": "mobile-sec-07-b.jpg",
-       "scrollY": 10081
+       "scrollY": 8805
+      },
+      {
+       "file": "mobile-sec-07-c.jpg",
+       "scrollY": 9176
       }
      ]
     },
     {
      "n": 8,
+     "tag": "section",
+     "id": "questions",
+     "cls": "section",
+     "top": 9877,
+     "h": 1266,
+     "hScreens": 1.81,
+     "offGrid": 566,
+     "tiles": [
+      {
+       "file": "mobile-sec-08-a.jpg",
+       "scrollY": 9877
+      },
+      {
+       "file": "mobile-sec-08-b.jpg",
+       "scrollY": 10443
+      }
+     ]
+    },
+    {
+     "n": 9,
      "tag": "footer",
      "id": "",
      "cls": "footer closing footer--statement",
-     "top": 10782,
+     "top": 11143,
      "h": 1400,
      "hScreens": 2,
      "offGrid": 0,
      "tiles": [
       {
-       "file": "mobile-sec-08-a.jpg",
-       "scrollY": 10782
+       "file": "mobile-sec-09-a.jpg",
+       "scrollY": 11143
       },
       {
-       "file": "mobile-sec-08-b.jpg",
-       "scrollY": 11482
+       "file": "mobile-sec-09-b.jpg",
+       "scrollY": 11843
       }
      ]
     }
@@ -184,5 +200,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-20T03:24:02.580Z"
+ "at": "2026-12-20T04:48:57.387Z"
 }

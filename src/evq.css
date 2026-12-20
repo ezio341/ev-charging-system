@@ -121,8 +121,8 @@
 
 /* motion inside the apps: only after the first change (data-live), so a page at rest is a still picture */
 @keyframes q-in { from { opacity: 0; transform: translateY(8px); } }
-@keyframes q-roll { from { opacity: 0; transform: translateY(10px); } }   /* the system's own swap */
-.q-roll { display: inline-flex; overflow: clip; overflow-clip-margin: .2em; }
+@keyframes q-roll { from { opacity: 0; } }   /* the system's own swap, as a fade: a digit caught mid-swap stays inside its box */
+.q-roll { display: inline-flex; }
 .q-roll__c { display: inline-block; white-space: pre; }
 [data-live] .q-chg { animation: q-in .36s cubic-bezier(.22,1,.36,1); }
 [data-live] .q-roll__c { animation: q-roll .45s ease; }

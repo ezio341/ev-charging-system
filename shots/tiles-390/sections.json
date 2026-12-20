@@ -5,8 +5,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 11789,
-   "screens": 13.97,
+   "scrollHeight": 12089,
+   "screens": 14.32,
    "sections": [
     {
      "n": 1,
@@ -104,11 +104,11 @@
      "n": 6,
      "tag": "section",
      "id": "overview",
-     "cls": "section g2",
+     "cls": "section",
      "top": 6752,
-     "h": 3076,
-     "hScreens": 3.64,
-     "offGrid": 544,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-06-a.jpg",
@@ -117,50 +117,62 @@
       {
        "file": "mobile-sec-06-b.jpg",
        "scrollY": 7596
-      },
-      {
-       "file": "mobile-sec-06-c.jpg",
-       "scrollY": 8440
-      },
-      {
-       "file": "mobile-sec-06-d.jpg",
-       "scrollY": 8984
       }
      ]
     },
     {
      "n": 7,
      "tag": "section",
-     "id": "questions",
+     "id": "operations",
      "cls": "section",
-     "top": 9828,
-     "h": 1117,
-     "hScreens": 1.32,
-     "offGrid": 273,
+     "top": 8440,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-07-a.jpg",
-       "scrollY": 9828
+       "scrollY": 8440
       },
       {
        "file": "mobile-sec-07-b.jpg",
-       "scrollY": 10101
+       "scrollY": 9284
       }
      ]
     },
     {
      "n": 8,
+     "tag": "section",
+     "id": "questions",
+     "cls": "section",
+     "top": 10128,
+     "h": 1117,
+     "hScreens": 1.32,
+     "offGrid": 273,
+     "tiles": [
+      {
+       "file": "mobile-sec-08-a.jpg",
+       "scrollY": 10128
+      },
+      {
+       "file": "mobile-sec-08-b.jpg",
+       "scrollY": 10401
+      }
+     ]
+    },
+    {
+     "n": 9,
      "tag": "footer",
      "id": "",
      "cls": "footer closing footer--statement",
-     "top": 10945,
+     "top": 11245,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
-       "file": "mobile-sec-08-a.jpg",
-       "scrollY": 10945
+       "file": "mobile-sec-09-a.jpg",
+       "scrollY": 11245
       }
      ]
     }
@@ -168,5 +180,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-20T03:24:50.294Z"
+ "at": "2026-12-20T04:49:44.664Z"
 }

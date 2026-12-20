@@ -18,7 +18,8 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
    it; its own box ends --ly-cut under the frame's foot, so the frame makes the cut and the window still ends on the
    first screen. The rows stop above the card, never under it (sections-library: "never over the list"): the frame's
    foot is the screen's height less 64px, the card stands 222px over it, and the rows start 330px down (56px each from
-   1280; 342px and two-line, 73px, below), so each screen height keeps the whole rows that end above the card.
+   1280; from 1024 to 1279 the rows are kept on one line too, the plate beside the ticket, and the card is 0.85 its
+   size and 16px off the foot, 240px over it), so each screen height keeps the whole rows that end above the card.
    A tablet shows the queue and its chargers, cut by the frame's foot; a phone keeps the queue alone, three rows, so no
    line of the window is cut away there. The strip and the alert wait for #station. */
 @media (max-width: 639px) { .hero__art .q-pane--chargers, .hero__art .q-row:nth-child(n+4) { display: none; } }
@@ -37,11 +38,19 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 @media (min-width: 1280px) and (max-height: 905px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
 @media (min-width: 1280px) and (max-height: 849px) { .hero__art .q-pane--queue .q-row:nth-child(n+4) { display: none; } }
 @media (min-width: 1280px) and (max-height: 793px) { .hero__art .q-pane--queue .q-row:nth-child(n+3) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) { .hero__art .q-pane--queue .q-row:nth-child(n+6) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 1002px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 929px) { .hero__art .q-pane--queue .q-row:nth-child(n+4) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 856px) { .hero__art .q-pane--queue .q-row:nth-child(n+3) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 783px) { .hero__art .q-pane--queue .q-row:nth-child(n+2) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__art > .ly-piece--note { bottom: var(--s-4); transform: scale(.85); transform-origin: left bottom; }
+  .hero__art .q-row { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: none; row-gap: 0; padding-block: 0; }
+  .hero__art .q-row > * { grid-area: auto; }
+  .hero__art .q-row__sub { display: none; }
+  .hero__art .q-pane--queue .q-row:nth-child(n+9) { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 1040px) { .hero__art .q-pane--queue .q-row:nth-child(n+8) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 984px) { .hero__art .q-pane--queue .q-row:nth-child(n+7) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 928px) { .hero__art .q-pane--queue .q-row:nth-child(n+6) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 872px) { .hero__art .q-pane--queue .q-row:nth-child(n+5) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 816px) { .hero__art .q-pane--queue .q-row:nth-child(n+4) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 760px) { .hero__art .q-pane--queue .q-row:nth-child(n+3) { display: none; } }
 /* the small card over the window's lower-left corner, on the window's own left line (so it lies on the window, never
    half off its pane): a car charging, its three readouts (a desk wide and tall enough; on a tablet or a phone, or a
    laptop under 730px, the window is the picture) */
@@ -173,7 +182,14 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
   #overview .panel > .q-fig--receipt { inset: var(--s-4); }
   :is(#overview, #operations) .card:has(.q-fig--fault) .panel { --p-h: 360px; }
 }
-@media (max-width: 359px) { :is(#overview, #operations) .panel > :is(.q-fig--receipt, .q-fig--fault) { padding-inline: var(--s-3); font-size: 14px; } :is(#overview, #operations) .panel > .q-fig--fault { right: 96px; } }
+/* under 360px: the fault card takes the panel's width (its alert on two lines at most) and its charger stands whole
+   under it at the right; the panel holds the two */
+@media (max-width: 359px) {
+  :is(#overview, #operations) .panel > :is(.q-fig--receipt, .q-fig--fault) { padding-inline: var(--s-3); font-size: 14px; }
+  :is(#overview, #operations) .card:has(.q-fig--fault) .panel { --p-h: auto; }
+  :is(#overview, #operations) .panel > .q-fig--fault { position: relative; inset: auto; margin: var(--s-3); }
+  :is(#overview, #operations) .panel > .il-fault { position: static; display: block; width: 48px; margin: 0 var(--s-4) var(--s-3) auto; }
+}
 
 /* the close word is set at .86 line height: its glyphs rise above the line box, so it is not clipped */
 .close__word { overflow: visible; }
@@ -281,6 +297,3 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* a phone or a tablet: a strip of the road (canopy, chargers, the charging car whole), never stretched to the section's foot */
 @media (max-width: 1023px) { #questions .road-panel { --p-h: 160px; margin-bottom: 0; flex: none; } }
 @media (max-width: 359px) { #questions .road-panel { --p-h: 160px; } }
-
-/* a section an in-page link glided to holds the focus only as the keyboard's starting point: no ring round it */
-:is(main, main > section)[tabindex="-1"]:focus-visible { outline: none; }

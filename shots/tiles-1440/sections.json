@@ -96,24 +96,36 @@
      "n": 6,
      "tag": "section",
      "id": "overview",
-     "cls": "section g2",
+     "cls": "section",
      "top": 5400,
-     "h": 1800,
-     "hScreens": 2,
+     "h": 900,
+     "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "desktop-sec-06-a.jpg",
        "scrollY": 5400
-      },
-      {
-       "file": "desktop-sec-06-b.jpg",
-       "scrollY": 6300
       }
      ]
     },
     {
      "n": 7,
+     "tag": "section",
+     "id": "operations",
+     "cls": "section",
+     "top": 6300,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 6300
+      }
+     ]
+    },
+    {
+     "n": 8,
      "tag": "section",
      "id": "questions",
      "cls": "section",
@@ -123,13 +135,13 @@
      "offGrid": 0,
      "tiles": [
       {
-       "file": "desktop-sec-07-a.jpg",
+       "file": "desktop-sec-08-a.jpg",
        "scrollY": 7200
       }
      ]
     },
     {
-     "n": 8,
+     "n": 9,
      "tag": "footer",
      "id": "",
      "cls": "footer closing footer--statement",
@@ -139,7 +151,7 @@
      "offGrid": 0,
      "tiles": [
       {
-       "file": "desktop-sec-08-a.jpg",
+       "file": "desktop-sec-09-a.jpg",
        "scrollY": 8100
       }
      ]
@@ -148,5 +160,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-20T03:25:26.970Z"
+ "at": "2026-12-20T04:50:22.302Z"
 }
