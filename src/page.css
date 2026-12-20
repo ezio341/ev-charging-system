@@ -113,11 +113,18 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 @container (max-height: 280px) { #journey .jr-phone { --s: .37; } }
 @container (max-height: 230px) { #journey .jr-phone { --s: .3; } }
 @container (max-height: 190px) { #journey .jr-phone { --s: .25; } }
+@media (min-width: 1024px) and (max-height: 639px) { @container (max-height: 160px) { #journey .jr-phone { --s: .22; } } }
 /* a readout keeps 11px or more: from 640, under 360px of scene it goes (a phone draws the step closer instead) */
 @media (min-width: 640px) { @container (max-width: 359px) { #journey .il-scene--session .il-readout { display: none; } } }
 @media (min-width: 640px) { #journey:not(.is-live) .jr-vis { max-height: 30svh; } }
 /* resting (a phone or a tablet) the chapters take two screens exactly, as the live section does (SR-2) */
 @media (max-width: 1023px) { main > #journey:not(.is-live) { min-height: calc(2 * 100lvh); display: flex; flex-direction: column; justify-content: center; } }
+/* a desk window under 640px tall rests the chapters too (the kit's live pin needs 640): two screens exactly, the pictures
+   a little shorter so the four rows fit them */
+@media (min-width: 1024px) and (max-height: 639px) {
+  main > #journey:not(.is-live) { height: calc(2 * 100svh); display: flex; flex-direction: column; justify-content: center; }
+  #journey:not(.is-live) .jr-vis { max-height: 26svh; }
+}
 /* live, a chapter's picture that is not on screen leaves the tab order once it has faded (its pause disc included) */
 @media screen {
   #journey.is-live .mo-pc__visual { transition: opacity 480ms ease, transform 900ms cubic-bezier(.16, 1, .3, 1), visibility 0s; }
@@ -167,15 +174,18 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
 :is(#overview, #operations) .panel > .il-fault { position: absolute; right: 24px; bottom: var(--s-4); width: 64px; height: auto; }
 /* three across from 1024 (the pictures are made for a 300px panel, so the kit's 1024-1279 two-up rule for span-4
    panels is not needed); text beside the panel from 640 to 1023 (the kit's collage demo); stacked on a phone */
-@media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) {
+@media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) and (min-height: 768px) {
   :is(#overview, #operations) .grid > .card.span-4 { grid-column: auto / span 4; }
-  /* a 272px card: the fault card's words at 14px beside a slimmer pillar */
+}
+/* a 272px card, or a short desk window's 200px panel (from 1280, under 800px tall): the fault card's words at 14px beside
+   a slimmer pillar, so its alert and its three ways out stay inside the panel */
+@media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape), (min-width: 1280px) and (max-height: 799px) {
   :is(#overview, #operations) .panel > .q-fig--fault { inset: 0 76px 0 var(--s-3); padding: var(--s-3); font-size: 14px; }
   :is(#overview, #operations) .q-fig--fault .q-fig__sub { font-size: 12px; line-height: 16px; }
   :is(#overview, #operations) .q-fig--fault .q-fig__btns span { height: 32px; }
   :is(#overview, #operations) .panel > .il-fault { right: var(--s-4); width: 52px; }
 }
-@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait) {
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait), (min-width: 1280px) and (max-height: 779px), (min-width: 1024px) and (max-height: 767px) {
   :is(#overview, #operations) .grid > .card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
   :is(#overview, #operations) .grid > .card > :not(.panel) { grid-column: 1; }
   :is(#overview, #operations) .grid > .card > .panel { grid-column: 2; grid-row: 1 / span 4; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
@@ -199,6 +209,13 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
 
 /* the close word is set at .86 line height: its glyphs rise above the line box, so it is not clipped */
 .close__word { overflow: visible; }
+/* from 1280 the kit holds the footer to one screen exactly, so on a short window (under about 760px) its close row
+   has less room than the h2, button and word need and the word lay over the links. Under 800px tall (the largest word,
+   186px, needs 781) it takes the kit's own rule from 640 to 1279 instead: one screen at least, growing with its content */
+@media (min-width: 1280px) and (max-height: 799px) {
+  footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  footer.closing > .wrap { flex: 1 0 auto; height: auto; }
+}
 
 /* touch sizes: the tabs, text links, the bar's name and the footer's links are 44px targets (the kit does
    this under 640; a tablet is touch too); above that at least 24px */
@@ -230,6 +247,30 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
   .display-frame { padding: var(--s-5); }
   .display-frame > .q-display { width: min(100%, 800px, calc((100svh - 436px) * 16 / 9)); }
 }
+
+/* a short desk window (from 1280 under 800px tall, from 1024 under 768): the statement's two 9vw lines and the three screens ran ~200px past
+   the screen into the display's. The headline goes to one line, sized by what the screen leaves (552px is the padding,
+   the line, the gaps and the compact screens) and by the line's width (12em in the .wrap); the line takes the row, the
+   three screens compact as on a short 1024. Under about 608px tall the 56px floor leaves the screens a little past it. */
+@media (min-width: 1280px) and (max-height: 799px), (min-width: 1024px) and (max-height: 767px) {
+  #sync .mo-lt__type { max-width: none; font-size: max(56px, min(9vw, 100svh - 552px, min(100vw - 160px, 1280px) / 12)); }
+  .sync-sub > p { grid-column: 1 / -1; }
+  .q-trio { margin-top: var(--s-5); }
+  .q-trio .q-row { min-height: 44px; padding-block: 6px; }
+  .q-trio > .q-piece { padding: 20px; min-height: 0; }
+}
+
+/* a desk window under 780px tall (under 768 from 1024 to 1279, where the compact fault holds): three cards across ran past the screen (the panels cut, the fault card and the
+   receipt out of their 200px panels). Each section takes two screens with the tablet's cards, one a row, the text beside
+   its panel, the panels as tall as the two screens leave (520px: the padding, the heading and the gaps) */
+@media (min-width: 1280px) and (max-height: 779px), (min-width: 1024px) and (max-height: 767px) {
+  #overview, #operations { --h: 2; }
+  :is(#overview, #operations) .panel { --p-h: clamp(210px, (200svh - 520px) / 3, 300px); }
+  :is(#overview, #operations) .panel > .q-fig--receipt { inset: var(--s-4); }
+  :is(#overview, #operations) > .wrap > .grid { flex: none; }
+}
+/* under 640px tall the four questions (514px) run past one screen into the footer: two screens */
+@media (min-width: 1024px) and (max-height: 639px) { #questions { --h: 2; } }
 
 /* the display section holds a screen like every other (the kit's bg-dusk asks only 88svh by default) */
 #display { --g-screen: 100svh; }
@@ -327,3 +368,45 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
 }
 /* the journey's picture on a tall screen: the phone drawn larger where the picture has the height */
 @container (min-height: 560px) { #journey .jr-phone { --s: .8; } }
+
+/* under 360px a full-width button whose words are longer than the column (the Indonesian close, 32 characters) wraps
+   to a second line rather than run past the screen; a button that fits keeps its one line and its 44px */
+@media (max-width: 359px) {
+  :is(.section-head--split, .btn-row) > .btn { white-space: normal; height: auto; min-height: var(--btn-h); padding-block: var(--s-2); line-height: 1.3; text-align: center; }
+}
+
+/* the Indonesian page runs about a fifth longer. From 1024 to 1279 on a laptop screen (860px or less) the driver's and
+   the station's cards (two-line headings, three-line lines) no longer fit one screen: each section takes two, with the
+   cards one a row as on a short desk (above); the display's heading takes four lines in six columns, so its lead
+   takes seven. On a phone the cards' panels are 8 to 12px shorter, so each section stays within two screens. */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
+  :is(#overview, #operations):lang(id) { --h: 2; }
+  :is(#overview, #operations):lang(id) .grid > .card.span-4 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: min-content; column-gap: var(--s-6); align-content: start; }
+  :is(#overview, #operations):lang(id) .grid > .card > :not(.panel) { grid-column: 1; }
+  :is(#overview, #operations):lang(id) .grid > .card > .panel { grid-column: 2; grid-row: 1 / span 4; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
+  :is(#overview, #operations):lang(id) .panel { --p-h: clamp(210px, (200svh - 544px) / 3, 300px); }
+  :is(#overview, #operations):lang(id) > .wrap > .grid { flex: none; }
+  #display:lang(id) .grid--top > .span-6 { grid-column: 6 / -1; }
+}
+@media (max-width: 639px) {
+  #overview:lang(id) .panel { --p-h: 280px; }
+  #operations:lang(id) .panel { --p-h: 288px; }
+  #operations:lang(id) .card:has(.q-fig--fault) .panel { --p-h: 348px; }
+}
+/* two Indonesian answers take a third line: under 760 tall on a desk the answers sit 16px apart, not 24, so the list
+   ends where the English one does. On a tall portrait screen the overview's heading takes three lines, so its panels
+   and the road are drawn shorter. */
+@media (min-width: 1024px) and (max-height: 759px) {
+  #questions:lang(id) .faq > .faq__item { padding-block: var(--s-4); }
+  #questions:lang(id) .faq > .faq__item:first-child { padding-top: 0; }
+}
+@media (min-width: 1024px) and (orientation: portrait) {
+  #overview:lang(id) .panel { --p-h: 280px; }
+  #questions:lang(id) .road-panel { --p-h: clamp(300px, 28svh, 480px); }
+}
+/* the Indonesian hero at 320: its button fits one line with 20px sides, and its lead runs a sixth line, so the picture
+   gives up 24px to keep the hero within one screen */
+@media (max-width: 359px) {
+  .hero:lang(id) .btn-row > .btn { white-space: nowrap; height: var(--btn-h); padding-inline: 20px; }
+  .hero:lang(id) .hero__art { min-height: 96px; }
+}

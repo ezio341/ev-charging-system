@@ -1,11 +1,12 @@
 import Icon, { Badge } from './Icon.jsx'
 import { hold, session, useQueue } from '../store.js'
+import { t } from '../copy.js'
 
 // One driver's session, as the design system tells it: A-018, B 7781 PQR, Charger 03, SPKLU Senayan.
 function Frame({ at, label, children }) {
   return (
     <div className="ui ui-evq q q-phone" role="img" aria-label={label}>
-      <div className="q-scr">
+      <div className="q-scr" lang={t.mock}>
         <div className="q-sb"><span className="q-num">{at}</span><span aria-hidden="true">● ● ▮</span></div>
         {children}
       </div>
@@ -20,15 +21,15 @@ const Cta = ({ icon, children }) => <div className="q-cta">{icon && <Icon n={ico
 
 // the hold counts down every second, as on the design system's own screen
 function Turn() {
-  const t = hold(useQueue(), 192)
+  const left = hold(useQueue(), 192)
   return (
-    <Frame at="14:05" label="Mobile App: ticket A-018, your turn, Charger 03 held for you with a countdown">
+    <Frame at="14:05" label={t.phone.turn}>
       <Top>Your ticket</Top>
       <div className="q-ticket">
         <span>A-018 · It's your turn</span>
         <b className="q-num">Charger 03</b>
         <p>Held for you. Plug in within</p>
-        <strong className="q-num">{t}</strong>
+        <strong className="q-num">{left}</strong>
       </div>
       <ul className="q-checks">
         <li><Icon n="check" />Park close to the post</li>
@@ -44,7 +45,7 @@ function Turn() {
 function Charge() {
   const c = session(useQueue())
   return (
-    <Frame at="14:20" label="Mobile App: charging at Charger 03 at 108 kW, the battery, energy and cost rising, done at about 14:29">
+    <Frame at="14:20" label={t.phone.charge}>
       <Top>Charger 03</Top>
       <div className="q-ring">
         <svg viewBox="0 0 196 196" aria-hidden="true"><circle className="q-ring__t" cx="98" cy="98" r="84" /><path className="q-ring__p" d="M98 14 A84 84 0 1 1 98 182 A84 84 0 1 1 98 14" strokeDasharray="527.8" strokeDashoffset={(527.8 * (1 - c.pct / 100)).toFixed(1)} /></svg>
@@ -63,7 +64,7 @@ function Charge() {
 
 export const screens = {
   join: (
-    <Frame at="14:02" label="Mobile App: SPKLU Senayan, 7 in queue, about 14 minutes, with a Join queue button">
+    <Frame at="14:02" label={t.phone.join}>
       <Top>SPKLU Senayan</Top>
       <p className="q-ph-meta"><Icon n="pin" />1.2 km · Open 24 h<Badge>Available</Badge></p>
       <div className="q-stats">
@@ -82,7 +83,7 @@ export const screens = {
   turn: <Turn />,
   charge: <Charge />,
   receipt: (
-    <Frame at="14:31" label="Mobile App: receipt for A-018, Rp 95.226 paid for 38.6 kWh, Rp 3.454 refunded to GoPay">
+    <Frame at="14:31" label={t.phone.receipt}>
       <Top>Receipt</Top>
       <div className="q-ticket q-ticket--paid">
         <span>A-018 · You paid</span>

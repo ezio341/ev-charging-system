@@ -1,6 +1,7 @@
 import Icon, { Badge } from './Icon.jsx'
 import { useFlip } from './motion.jsx'
 import { actions, time, useQueue, waiting } from '../store.js'
+import { t } from '../copy.js'
 
 function Charger({ c, clock }) {
   const head = (status) => (
@@ -65,7 +66,7 @@ export function StationApp() {
   const rows = useFlip(s.queue)
   return (
     <div className="ui ui-evq q q-app" data-live={s.live || undefined}>
-      <header className="q-app__bar">
+      <header className="q-app__bar" lang={t.mock}>
         <span className="q-app__brand"><span className="q-app__mark" aria-hidden="true"><Icon n="bolt" /></span>EVQ Station</span>
         <span className="q-app__site">SPKLU Senayan · <span className="q-num">{time(s.clock)}</span></span>
         <label className="q-switch">
@@ -75,15 +76,15 @@ export function StationApp() {
         </label>
       </header>
       <div className="q-app__body">
-        <div className="q-pane q-pane--queue" role="group" aria-label="Queue">
-          <div className="q-pane__head">
+        <div className="q-pane q-pane--queue" role="group" aria-label={t.station.queue}>
+          <div className="q-pane__head" lang={t.mock}>
             <div>
               <p className="q-h">Queue</p>
               <p className="q-sub"><span className="q-num">{s.queue.length}</span> in queue · next wait ~<span className="q-num">{wait[0] ? wait[0].eta : 0} min</span></p>
             </div>
             <button className="q-btn q-btn--p" type="button" onClick={actions.callNext}><Icon n="bell" />Call next</button>
           </div>
-          <ul className="q-rows" ref={rows}>
+          <ul className="q-rows" ref={rows} lang={t.mock}>
             {s.queue.map((t) => (
               <li className="q-row" key={t.n} data-status={t.status} data-flip={t.n}>
                 <b className="q-row__n q-num">{t.n}</b>
@@ -96,14 +97,14 @@ export function StationApp() {
             ))}
           </ul>
         </div>
-        <div className="q-pane q-pane--chargers" role="group" aria-label="Chargers">
-          <dl className="q-kpis">
+        <div className="q-pane q-pane--chargers" role="group" aria-label={t.station.chargers}>
+          <dl className="q-kpis" lang={t.mock}>
             <div className="q-kpi q-kpi--lead"><dt>In queue</dt><dd className="q-num">{s.queue.length}</dd></div>
             <div className="q-kpi"><dt>Free</dt><dd className="q-num">{free}<small>/ 6</small></dd></div>
             <div className="q-kpi"><dt>Charging</dt><dd className="q-num">{charging}</dd></div>
           </dl>
-          <p className="q-alert"><Icon n="alert" /><span><b>Charger 05 stopped: connector fault.</b> Session for B 2201 KLM ended at 31%.</span></p>
-          <div className="q-grid">
+          <p className="q-alert" lang={t.mock}><Icon n="alert" /><span><b>Charger 05 stopped: connector fault.</b> Session for B 2201 KLM ended at 31%.</span></p>
+          <div className="q-grid" lang={t.mock}>
             {s.chargers.map((c) => <Charger c={c} clock={s.clock} key={c.id + c.status} />)}
           </div>
         </div>

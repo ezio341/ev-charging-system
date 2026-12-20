@@ -1,6 +1,7 @@
 import Icon from './Icon.jsx'
 import { Roll, useFlip } from './motion.jsx'
 import { time, upNext, useQueue } from '../store.js'
+import { t } from '../copy.js'
 
 const TILE = {
   charging: ['Charging', 'bolt'], available: ['Free', 'check-circle'], failed: ['Service', 'wrench'],
@@ -14,8 +15,8 @@ export default function Display() {
   const next = upNext(s).slice(0, 3)
   return (
     <div className="ui ui-evq q q-display" data-theme="dark" role="img" data-live={s.live || undefined}
-      aria-label={`Queue Display at SPKLU Senayan: now serving ${s.serving.n}, go to Charger ${s.serving.charger}`}>
-      <div className="q-display__canvas">
+      aria-label={t.display.label(s.serving.n, s.serving.charger)}>
+      <div className="q-display__canvas" lang={t.mock}>
         <header className="q-d__head">
           <b>SPKLU Senayan</b>
           <span>6 chargers · DC 120 kW & AC 22 kW</span>

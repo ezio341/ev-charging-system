@@ -1,0 +1,183 @@
+// Every string of the page in both languages. The page's language is fixed per page (<html lang>), so the strings
+// are picked once at load. The product UI mocks stay in English on both pages (the design system's own copy):
+// `mock` is the lang those mocks carry on the Indonesian page (undefined on the English one, where it is the page's).
+const EN = {
+  mock: undefined,
+  lang: { href: 'id/', hreflang: 'id', short: 'ID', long: 'Bahasa Indonesia' },
+  nav: {
+    skip: 'Skip to content', label: 'Main', menu: 'Menu',
+    station: 'Station', drivers: 'Drivers', display: 'Display', overview: 'Overview', questions: 'Questions',
+    apps: 'Apps', product: 'Product',
+    stationSub: 'Runs the queue and chargers', driversSub: 'Queue, charge and pay', displaySub: 'Shows who is up next',
+    overviewSub: 'What drivers and stations get', questionsSub: 'Payment, faults, refunds',
+    cardTitle: 'One queue, three screens', cardSub: 'One number on every screen',
+    ticket: 'Queue ticket A-024, 3 ahead, about 12 minutes',
+  },
+  hero: {
+    h1: 'EV charging queue software',
+    lead: 'Drivers join the queue from their phone. Operators call the next car from the Station App, and the Queue Display shows whose turn it is. One queue runs all three.',
+    call: 'Call the next driver', side: "See the driver's side",
+    proof: "A called driver's charger is held for 5 minutes.",
+    pause: 'Pause the queue', run: 'Run the queue', plugged: 'Plugged in',
+    art: (n, c, k) => `The EVQ Station App at SPKLU Senayan, live: ${n} called to Charger ${c}, ${k} in queue`,
+  },
+  journey: {
+    h2: 'A charge from queue ticket to receipt',
+    steps: [
+      ['join', 'Join the queue from the phone', 'See the wait before joining: 7 in queue, about 14 min. The ticket pairs a position with a time.'],
+      ['turn', 'Take the turn at a held charger', 'The phone says when it is your turn. The charger is held for 5 minutes while you park.'],
+      ['charge', 'Pay once, then start charging', 'Pay by QRIS, an e-wallet, a card or EVQ balance and see the cost first. The app notifies you at 80% and when the charge is done.'],
+      ['receipt', 'Leave the station with the receipt', 'The car stopped at its 85% limit, so Rp 3.454 went back to GoPay. Refunds are automatic and stated in Rupiah.'],
+    ],
+    min: 'min', inQueue: '7 in queue', held: (t) => 'Held · ' + t, battery: 'Battery · 108 kW', paid: '38.6 kWh · paid',
+  },
+  phone: {
+    join: 'Mobile App: SPKLU Senayan, 7 in queue, about 14 minutes, with a Join queue button',
+    turn: 'Mobile App: ticket A-018, your turn, Charger 03 held for you with a countdown',
+    charge: 'Mobile App: charging at Charger 03 at 108 kW, the battery, energy and cost rising, done at about 14:29',
+    receipt: 'Mobile App: receipt for A-018, Rp 95.226 paid for 38.6 kWh, Rp 3.454 refunded to GoPay',
+  },
+  station: {
+    h2: 'The Station App runs the queue',
+    lead: 'Call the next driver, validate a ticket and start a session from one screen. Switch on Auto-call and this queue runs by itself.',
+    queue: 'Queue', chargers: 'Chargers',
+  },
+  sync: {
+    h2: 'One queue, three screens',
+    lead: "Press Call next. The Station App, the Queue Display and the driver's phone change in the same moment.",
+    scene: (n, c, k) => `The queue at SPKLU Senayan as cars: ${n} at Charger ${c}, ${k} waiting behind it`,
+    trioQueue: 'Station App queue',
+    trioDisplay: (n, c) => `Queue Display: now serving ${n}, go to Charger ${c}`,
+    trioPhone: (n, c) => `Mobile App notification: ${n}, it's your turn, go to Charger ${c}`,
+  },
+  display: {
+    h2: 'The Queue Display calls each driver by number',
+    lead: 'The number being served, the charger to drive to and who is next, on one public screen. It calls the next driver when the nozzle is back in its holder.',
+    label: (n, c) => `Queue Display at SPKLU Senayan: now serving ${n}, go to Charger ${c}`,
+  },
+  overview: {
+    h2: 'What a driver gets with EVQ.', muted: 'Every amount is shown before the driver pays.',
+    c1: ['Tells the driver at 80% and when it is done', 'Nobody waits beside the car to see the battery.'],
+    c2: ['Confirms before charging stops', 'The sheet states the energy, the cost and the refund first.'],
+    c3: ['Refunds the unused charging hold automatically', 'Held Rp 98.680, charged Rp 95.226, Rp 3.454 back to GoPay.'],
+    battery: 'Battery · 108 kW',
+    sheet: 'Stop charging confirmation: 23.5 kWh for Rp 57.975, Rp 40.705 goes back to GoPay',
+    receipt: 'Receipt: held Rp 98.680, charged Rp 95.226, Rp 3.454 refunded to GoPay',
+  },
+  operations: {
+    h2: 'What a station gets with EVQ.', muted: 'One queue sits behind all three apps.', link: 'See the Station App',
+    c1: ['Holds the charger for 5 minutes', 'A called driver has time to park before the turn passes.'],
+    c2: ['Recovers a failed charger 3 ways', 'Retry the session, guide the driver or refund the hold.'],
+    c3: ['Runs three apps on one queue', 'Mobile App, Station App and Queue Display read the same tickets.'],
+    held: 'Held for you',
+    fault: 'Station App alert: Charger 02, handshake failed, with Retry handshake, Guide driver and Refund hold',
+    hub: 'Queue', hubAlt: 'One queue at the centre, read by the Mobile App, the Station App and the Queue Display.',
+  },
+  questions: {
+    h2: 'Questions', lead: 'What operators and drivers ask before a station runs on EVQ.',
+    road: 'A station seen from the road: a car charging under the canopy and one driving away',
+    faq: [
+      ['Which apps does EVQ include?', 'Three. The Mobile App is for EV owners, the Station App for operators, and the Queue Display for public signage. All three read one queue.'],
+      ['How does a driver pay for charging?', 'By QRIS, an e-wallet, a card or EVQ balance. The app holds the amount before charging, and anything unused is refunded automatically, in Rupiah.'],
+      ['What does the Station App show when a charger fails?', 'A plain message with the error code under it, and three ways out: retry the session, guide the driver or refund the hold.'],
+      ['Can charging be stopped by mistake?', 'No. Stopping a charge, cancelling a ticket and refunding each go through a confirmation that shows the energy, the cost and the refund first.'],
+    ],
+  },
+  close: {
+    h2: 'One EVQ queue, from arrival to drive-off', lead: 'Go back up and call the next driver yourself.',
+    button: 'Replay the live queue',
+    lede: 'Charging queue software for EV stations: one queue for drivers, operators and the public display.',
+  },
+}
+
+const ID = {
+  mock: 'en',
+  lang: { href: '../', hreflang: 'en', short: 'EN', long: 'English' },
+  nav: {
+    skip: 'Lewati ke konten', label: 'Utama', menu: 'Menu',
+    station: 'Station', drivers: 'Pengemudi', display: 'Display', overview: 'Ringkasan', questions: 'Pertanyaan',
+    apps: 'Aplikasi', product: 'Produk',
+    stationSub: 'Mengatur antrean dan charger', driversSub: 'Antre, isi daya, bayar', displaySub: 'Menampilkan giliran berikutnya',
+    overviewSub: 'Yang didapat pengemudi dan SPKLU', questionsSub: 'Pembayaran, gangguan, pengembalian dana',
+    cardTitle: 'Satu antrean, tiga layar', cardSub: 'Satu nomor di semua layar',
+    ticket: 'Tiket antrean A-024, 3 di depan, sekitar 12 menit',
+  },
+  hero: {
+    // the brief's 'Aplikasi antrean pengisian daya EV' ran to four lines at 1024 to ~1100 (346px column): its pre-approved fallback
+    h1: 'Aplikasi antrean SPKLU',
+    lead: 'Pengemudi masuk antrean dari ponsel. Operator memanggil mobil berikutnya dari Station App, dan Queue Display menampilkan giliran siapa sekarang. Ketiganya berjalan di satu antrean.',
+    call: 'Panggil pengemudi berikutnya', side: 'Lihat sisi pengemudi',
+    proof: 'Charger ditahan 5 menit untuk pengemudi yang dipanggil.',
+    pause: 'Jeda antrean', run: 'Jalankan antrean', plugged: 'Tersambung',
+    art: (n, c, k) => `Station App EVQ di SPKLU Senayan, langsung: ${n} dipanggil ke Charger ${c}, ${k} dalam antrean`,
+  },
+  journey: {
+    h2: 'Satu pengisian, dari tiket antrean sampai struk',
+    steps: [
+      ['join', 'Masuk antrean dari ponsel', 'Lihat waktu tunggu sebelum masuk: 7 dalam antrean, sekitar 14 menit. Tiket menampilkan posisi Anda beserta perkiraan waktunya.'],
+      ['turn', 'Ambil giliran di charger yang ditahan', 'Ponsel memberi tahu saat giliran Anda tiba. Charger ditahan selama 5 menit sementara Anda parkir.'],
+      ['charge', 'Bayar sekali, lalu mulai mengisi daya', 'Lihat biayanya lebih dulu, lalu bayar dengan QRIS, dompet digital, kartu, atau saldo EVQ. Aplikasi memberi tahu Anda saat baterai 80% dan saat pengisian selesai.'],
+      ['receipt', 'Tinggalkan SPKLU dengan struk', 'Mobil berhenti mengisi di batas 85%, jadi Rp 3.454 kembali ke GoPay. Pengembalian dana berjalan otomatis dan tertulis dalam Rupiah.'],
+    ],
+    min: 'mnt', inQueue: '7 dalam antrean', held: (t) => 'Ditahan · ' + t, battery: 'Baterai · 108 kW', paid: '38.6 kWh · lunas',
+  },
+  phone: {
+    join: 'Mobile App: SPKLU Senayan, 7 dalam antrean, sekitar 14 menit, dengan tombol Join queue',
+    turn: 'Mobile App: tiket A-018, giliran Anda, Charger 03 ditahan untuk Anda dengan hitung mundur',
+    charge: 'Mobile App: mengisi daya di Charger 03 pada 108 kW, baterai, energi, dan biaya terus naik, selesai sekitar 14:29',
+    receipt: 'Mobile App: struk untuk A-018, Rp 95.226 dibayar untuk 38.6 kWh, Rp 3.454 dikembalikan ke GoPay',
+  },
+  station: {
+    h2: 'Station App mengatur antrean',
+    lead: 'Panggil pengemudi berikutnya, validasi tiket, dan mulai sesi dari satu layar. Nyalakan Auto-call, dan antrean ini berjalan sendiri.',
+    queue: 'Antrean', chargers: 'Charger',
+  },
+  sync: {
+    h2: 'Satu antrean, tiga layar',
+    lead: 'Tekan Call next. Station App, Queue Display, dan ponsel pengemudi berubah pada saat yang sama.',
+    scene: (n, c, k) => `Antrean di SPKLU Senayan digambarkan sebagai mobil: ${n} di Charger ${c}, ${k} menunggu di belakangnya`,
+    trioQueue: 'Antrean di Station App',
+    trioDisplay: (n, c) => `Queue Display: sedang melayani ${n}, menuju Charger ${c}`,
+    trioPhone: (n, c) => `Notifikasi Mobile App: ${n}, giliran Anda, menuju Charger ${c}`,
+  },
+  display: {
+    h2: 'Queue Display memanggil pengemudi lewat nomor antrean',
+    lead: 'Nomor yang sedang dilayani, charger yang dituju, dan giliran berikutnya tampil di satu layar publik. Layar ini memanggil pengemudi berikutnya begitu nozzle kembali ke dudukannya.',
+    label: (n, c) => `Queue Display di SPKLU Senayan: sedang melayani ${n}, menuju Charger ${c}`,
+  },
+  overview: {
+    h2: 'Yang didapat pengemudi dengan EVQ.', muted: 'Setiap nominal tampil sebelum pengemudi membayar.',
+    c1: ['Memberi tahu pengemudi saat 80% dan saat selesai', 'Pengemudi tidak perlu menunggu di samping mobil untuk memantau baterai.'],
+    c2: ['Meminta konfirmasi sebelum pengisian berhenti', 'Layar konfirmasi menampilkan energi, biaya, dan pengembalian dana lebih dulu.'],
+    c3: ['Mengembalikan sisa dana yang ditahan secara otomatis', 'Ditahan Rp 98.680, terpakai Rp 95.226, Rp 3.454 kembali ke GoPay.'],
+    battery: 'Baterai · 108 kW',
+    sheet: 'Konfirmasi berhenti mengisi: 23.5 kWh seharga Rp 57.975, Rp 40.705 kembali ke GoPay',
+    receipt: 'Struk: ditahan Rp 98.680, terpakai Rp 95.226, Rp 3.454 dikembalikan ke GoPay',
+  },
+  operations: {
+    h2: 'Yang didapat SPKLU dengan EVQ.', muted: 'Satu antrean ada di balik ketiga aplikasi.', link: 'Lihat Station App',
+    c1: ['Menahan charger selama 5 menit', 'Pengemudi yang dipanggil punya waktu untuk parkir sebelum gilirannya lewat.'],
+    c2: ['Menangani charger yang gagal dengan 3 cara', 'Ulangi sesi, pandu pengemudi, atau kembalikan dana yang ditahan.'],
+    c3: ['Menjalankan tiga aplikasi di satu antrean', 'Mobile App, Station App, dan Queue Display membaca tiket yang sama.'],
+    held: 'Ditahan untuk Anda',
+    fault: 'Peringatan Station App: Charger 02, handshake gagal, dengan pilihan Retry handshake, Guide driver, dan Refund hold',
+    hub: 'Antrean', hubAlt: 'Satu antrean di tengah, dibaca oleh Mobile App, Station App, dan Queue Display.',
+  },
+  questions: {
+    h2: 'Pertanyaan', lead: 'Yang ditanyakan operator dan pengemudi sebelum SPKLU memakai EVQ.',
+    road: 'SPKLU dilihat dari jalan: satu mobil mengisi daya di bawah kanopi dan satu lagi berangkat',
+    faq: [
+      ['Aplikasi apa saja yang ada di EVQ?', 'Tiga. Mobile App untuk pemilik EV, Station App untuk operator, dan Queue Display untuk layar publik. Ketiganya membaca satu antrean yang sama.'],
+      ['Bagaimana pengemudi membayar pengisian daya?', 'Dengan QRIS, dompet digital, kartu, atau saldo EVQ. Aplikasi menahan dana sebelum pengisian, dan sisa yang tidak terpakai dikembalikan otomatis dalam Rupiah.'],
+      ['Apa yang ditampilkan Station App saat charger gagal?', 'Pesan yang jelas dengan kode error di bawahnya, serta tiga jalan keluar: ulangi sesi, pandu pengemudi, atau kembalikan dana yang ditahan.'],
+      ['Bisakah pengisian terhenti karena salah tekan?', 'Tidak. Menghentikan pengisian, membatalkan tiket, dan mengembalikan dana masing-masing melewati konfirmasi yang lebih dulu menampilkan energi, biaya, dan pengembalian dana.'],
+    ],
+  },
+  close: {
+    h2: 'Satu antrean EVQ, dari tiba sampai berangkat', lead: 'Kembali ke atas dan panggil sendiri pengemudi berikutnya.',
+    button: 'Lihat lagi antrean yang berjalan',
+    lede: 'Aplikasi antrean pengisian daya untuk SPKLU: satu antrean untuk pengemudi, operator, dan layar publik.',
+  },
+}
+
+export const t = document.documentElement.lang === 'id' ? ID : EN

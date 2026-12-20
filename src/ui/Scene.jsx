@@ -1,6 +1,7 @@
 import { iconPaths } from './Icon.jsx'
 import { useRef, useSyncExternalStore } from 'react'
 import { hold, session, upNext, useQueue } from '../store.js'
+import { t } from '../copy.js'
 
 // The design system's illustration kit: flat scenes drawn only from tokens, moving only when the station
 // does (energy along the cable, cars arriving and leaving, the queue moving up). Every continuous loop sits
@@ -39,7 +40,9 @@ export const SceneDefs = () => (
 // A readout: a chip on the raised surface with a dotted leader to the thing it measures. k sizes the chip and
 // its type in the scene's own units, set per scene so its smallest line renders at 11px or more where it shows.
 // A status chip carries its icon before the word (the design system's icon-and-word rule).
-export const Chip = ({ x, y, w = 118, to, title, unit, sub, icon, k = 1 }) => {
+export const Chip = ({ x, y, w: least = 118, to, title, unit, sub, icon, k = 1 }) => {
+  // a longer second line (the Indonesian ones) widens the chip: about 5.4 units a character at its 10.5 size, plus padding
+  const w = Math.max(least, sub ? (String(sub).length * 5.4 + 24) * k : 0)
   const h = (sub ? 42 : 30) * k, p = 12 * k, ic = icon ? 21 * k : 0
   return (
     <g className="il-readout">
@@ -71,7 +74,7 @@ export const ChargeScene = ({ n }) => (
     <ChargeParts />
     <g key={n}>
       <g className="hc-r" style={{ '--i': 1 }}><Chip k={1.3} x={28} y={42} w={100} to={[92, 128]} title="108 kW" /></g>
-      <g className="hc-r" style={{ '--i': 0 }}><Chip k={1.3} x={140} y={42} w={168} to={[160, 214]} title="Plugged in" icon="plug" /></g>
+      <g className="hc-r" style={{ '--i': 0 }}><Chip k={1.3} x={140} y={42} w={168} to={[160, 214]} title={t.hero.plugged} icon="plug" /></g>
       <g className="hc-r" style={{ '--i': 2 }}><Chip k={1.3} x={320} y={42} w={76} to={[340, 172]} title="64%" /></g>
     </g>
   </svg>
@@ -89,7 +92,7 @@ export function BatteryScene() {
           <rect className="il-batt__p" x="226" y="26" width="190" height="12" rx="6" style={{ transform: `scaleX(${pct / 100})` }} />
           <path className="il-batt__m" d="M378 20 V44" />
         </g>
-        <Chip k={1.7} x={226} y={50} w={190} to={[330, 172]} title={pct + '%'} sub="Battery · 108 kW" />
+        <Chip k={1.7} x={226} y={50} w={190} to={[330, 172]} title={pct + '%'} sub={t.overview.battery} />
       </svg>
     </div>
   )
@@ -97,7 +100,7 @@ export function BatteryScene() {
 
 // Overview: an empty bay under the canopy, held for the called driver, its readout counting down from 05:00.
 export function HoldScene() {
-  const t = hold(useQueue(), 300)
+  const left = hold(useQueue(), 300)
   return (
     <div className="q il-scene il-scene--card" aria-hidden="true">
       <svg className="il" viewBox="0 0 420 280" preserveAspectRatio="xMinYMax meet">
@@ -108,7 +111,7 @@ export function HoldScene() {
         <use href="#il-charger" x="74" y="86" width="74" height="160" />
         <path className="il-bay" d="M166 280 L188 248 M410 280 L392 248" />
         <rect className="il-hold" x="200" y="252" width="180" height="20" rx="4" />
-        <Chip k={1.7} x={200} y={84} w={190} to={[290, 252]} title={t} sub="Held for you" />
+        <Chip k={1.7} x={200} y={84} w={190} to={[290, 252]} title={left} sub={t.operations.held} />
       </svg>
     </div>
   )
@@ -133,7 +136,7 @@ export function QueueScene() {
   const cars = [[seen.current.left, 'out'], ...line.map((n, i) => [n, i])].filter(([n]) => n).sort(([a], [b]) => (a < b ? -1 : 1))
   return (
     <div className="q il-scene il-scene--queue span-6 start-7" role="img"
-      aria-label={`The queue at SPKLU Senayan as cars: ${s.serving.n} at Charger ${s.serving.charger}, ${line.length - 1} waiting behind it`}>
+      aria-label={t.sync.scene(s.serving.n, s.serving.charger, line.length - 1)}>
       <svg className="il" viewBox="0 -8 400 128" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
         <rect className="il-sky" x="8" y="34" width="34" height="70" rx="3" /><rect className="il-sky2" x="46" y="18" width="26" height="86" rx="3" />
         <circle className="il-tree" cx="88" cy="88" r="14" /><circle className="il-tree" cx="186" cy="92" r="10" />
@@ -184,10 +187,10 @@ export function SessionScene({ step }) {
         </g>
         <g className="il-s-car" data-passing={step === 'receipt' || undefined}><use href="#il-car" x="196" y="52" width="250" height="101.5" /></g>
         <g className="il-s-on" data-at="receipt"><circle className="il-ok" cx="236" cy="34" r="11" /><path className="il-okc" d="M231 34 l3.6 3.6 l6.4-7.4" /></g>
-        {chip('join', '~14', '7 in queue', 'min')}
-        {chip('turn', 'Charger 03', 'Held · ' + hold(s, 192))}
-        {chip('charge', c.pct + '%', 'Battery · 108 kW')}
-        {chip('receipt', 'Rp 95.226', '38.6 kWh · paid')}
+        {chip('join', '~14', t.journey.inQueue, t.journey.min)}
+        {chip('turn', 'Charger 03', t.journey.held(hold(s, 192)))}
+        {chip('charge', c.pct + '%', t.journey.battery)}
+        {chip('receipt', 'Rp 95.226', t.journey.paid)}
       </svg>
     </div>
   )
@@ -198,7 +201,7 @@ export function SessionScene({ step }) {
 export const RoadScene = () => (
   <div className="panel road-panel split-col__end">
   <div className="q il-scene il-scene--road" data-m-loop role="img"
-    aria-label="A station seen from the road: a car charging under the canopy and one driving away">
+    aria-label={t.questions.road}>
     {/* cropped to the canopy, its charging car and the car leaving; it slices to the panel and bleeds off the right */}
     <svg className="il" viewBox="460 0 390 150" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
       <rect className="il-sky" x="98" y="52" width="40" height="58" rx="3" /><rect className="il-sky2" x="230" y="30" width="30" height="80" rx="3" /><rect className="il-sky" x="264" y="60" width="50" height="50" rx="3" />
