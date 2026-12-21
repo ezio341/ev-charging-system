@@ -1,10 +1,11 @@
 import Icon, { Badge } from './Icon.jsx'
+import { NozzleCall } from './Station.jsx'
 import { Roll, useFlip } from './motion.jsx'
 import { actions, time, useQueue } from '../store.js'
 import { t } from '../copy.js'
 
-// The same ticket on all three screens at once: press the Station App's own "Call next" and the
-// display and the driver's phone change with it.
+// The same ticket on all three screens at once: a call (the section's button, or the Station App's own "Call next" in
+// Attendant mode) changes the display and the driver's phone with it.
 export default function Trio() {
   const s = useQueue()
   const { n, charger } = s.serving
@@ -14,7 +15,7 @@ export default function Trio() {
       <div className="ui ui-evq q q-piece span-4" role="group" aria-label={t.sync.trioQueue}>
         <div className="q-pane__head" lang={t.mock}>
           <div><p className="q-h">Queue</p><p className="q-sub">EVQ Station · <span className="q-num">{s.queue.length}</span> in queue</p></div>
-          <button className="q-btn q-btn--p" type="button" onClick={actions.callNext}><Icon n="bell" />Call next</button>
+          {s.attendant ? <button className="q-btn q-btn--p" type="button" onClick={actions.callNext}><Icon n="bell" />Call next</button> : <NozzleCall />}
         </div>
         <ul className="q-rows" ref={rows} lang={t.mock}>
           {s.queue.slice(0, 3).map((t) => (

@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import Display from './ui/Display.jsx'
+import Modes from './ui/Modes.jsx'
 import HeroArt from './ui/Hero.jsx'
 import Icon, { Badge } from './ui/Icon.jsx'
 import { BatteryScene, FaultScene, HoldScene, QueueScene, RoadScene, SceneDefs, SessionScene } from './ui/Scene.jsx'
@@ -7,6 +9,7 @@ import Station from './ui/Station.jsx'
 import Trio from './ui/Trio.jsx'
 import { actions } from './store.js'
 import { t } from './copy.js'
+import { isDark, setTheme } from './theme.js'
 
 /* type: software (page type software, site-kind software)
    deal: hero collage (was triptych; re-dealt on the client's feedback), hero ground dots, nav nav-mega, close close-word,
@@ -16,9 +19,12 @@ import { t } from './copy.js'
             start.mjs brand; pairing manrope. The apps inside the frames keep the system's own Inter.
    effect: grain-gradient in the display's [data-visual] frame
    moments: liquid-type on the statement in #sync; pinned-chapters on #journey
-   motion: the queue itself, live from the first screen (Auto-call every 6 s where motion is welcome, one pause
-           control in the hero; a call moves a ticket on every screen at once); live values ticking from the
-           store's one clock; the hero card's readouts on each call; the journey's chapters; liquid-type; hover. */
+   motion: the queue itself, live from the first screen (in self-service a nozzle returns and the next driver is called
+           every 6 s where motion is welcome, one pause control in the hero; a call moves a ticket on every screen at
+           once); live values ticking from the store's one clock; the hero card's readouts on each call; the journey's
+           chapters; the Attendant mode pair on "Start session"; liquid-type; hover.
+   #modes: split-text-left (sections-library), the comparison table in the place of its facts, the lit frame holding
+           the two Attendant mode mocks. */
 
 const Logo = () => (
   <a className="nav__logo" href="#top"><span className="mark" data-mark="stack" aria-hidden="true" />EVQ</a>
@@ -41,6 +47,23 @@ const LangLink = ({ className, long }) => (
     {long ? t.lang.long : <>{t.lang.short}<span className="sr-only"> · {t.lang.long}</span></>}
   </a>
 )
+
+// the theme switch, the nav's last item: a moon or a sun on a desk (its words for screen readers), its words in the
+// phone menu; the words name what a press does
+function ThemeButton() {
+  const [dark, setDark] = useState(isDark)
+  const flip = () => { setTheme(dark ? 'light' : 'dark'); setDark(!dark) }
+  return (
+    <button className="nav__link nav__theme" type="button" onClick={flip}>
+      <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {dark
+          ? <><circle cx="9" cy="9" r="3.25" /><path d="M9 1.75v1.5M9 14.75v1.5M1.75 9h1.5M14.75 9h1.5M3.87 3.87l1.06 1.06M13.07 13.07l1.06 1.06M3.87 14.13l1.06-1.06M13.07 4.93l1.06-1.06" /></>
+          : <path d="M15.25 10.9A6.5 6.5 0 0 1 7.1 2.75a6.5 6.5 0 1 0 8.15 8.15Z" />}
+      </svg>
+      <span className="nav__theme-label">{t.nav.theme(dark)}</span>
+    </button>
+  )
+}
 
 const Card = ({ c: [title, line], children }) => (
   <article className="card card--row card--open span-4">
@@ -71,6 +94,7 @@ export default function App() {
                   </div>
                   <div className="menu-col span-3">
                     <p className="t-label">{t.nav.product}</p>
+                    <a href="#modes">{t.nav.modes}<span>{t.nav.modesSub}</span></a>
                     <a href="#overview">{t.nav.overview}<span>{t.nav.overviewSub}</span></a>
                     <a href="#questions">{t.nav.questions}<span>{t.nav.questionsSub}</span></a>
                   </div>
@@ -91,6 +115,7 @@ export default function App() {
             <div className="nav__item"><a className="nav__link" href="#overview">{t.nav.overview}</a></div>
             <div className="nav__item"><a className="nav__link" href="#questions">{t.nav.questions}</a></div>
             <div className="nav__item"><LangLink className="nav__link nav__lang" /></div>
+            <div className="nav__item"><ThemeButton /></div>
           </nav>
           <button className="nav__toggle" type="button" aria-expanded="false" aria-label={t.nav.menu}>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
@@ -148,6 +173,25 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section" id="modes" aria-labelledby="modes-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className="span-5 stack-5 modes-text">
+                <h2 id="modes-h">{t.modes.h2}</h2>
+                <p className="t-lead">{t.modes.lead}</p>
+                {/* the roles restate the table's own, so it stays a table where a phone lays its rows out as blocks (page.css) */}
+                <table className="modes-table" role="table">
+                  <thead role="rowgroup"><tr role="row"><td role="cell" /><th scope="col" role="columnheader">{t.modes.cols[0]}</th><th scope="col" role="columnheader">{t.modes.cols[1]}</th></tr></thead>
+                  <tbody role="rowgroup">
+                    {t.modes.rows.map(([k, a, b]) => <tr key={k} role="row"><th scope="row" role="rowheader">{k}</th><td role="cell">{a}</td><td role="cell">{b}</td></tr>)}
+                  </tbody>
+                </table>
+              </div>
+              <div className="frame frame--split span-6 start-7 modes-frame"><Modes /></div>
+            </div>
+          </div>
+        </section>
+
         <section className="section statement" id="sync" aria-labelledby="sync-h">
           <div className="wrap">
             <div className="section-head sync-head" data-moment="liquid-type">
@@ -155,7 +199,10 @@ export default function App() {
             </div>
             {/* the line and the queue as cars: the page's split, top-aligned */}
             <div className="grid grid--top sync-sub">
-              <p className="span-6 t-lead">{t.sync.lead}</p>
+              <div className="span-6 stack-4 sync-lead">
+                <p className="t-lead">{t.sync.lead}</p>
+                <p><button className="btn btn--primary" type="button" onClick={actions.callNext}>{t.hero.call}</button></p>
+              </div>
               <QueueScene />
             </div>
             <Trio />
@@ -268,7 +315,7 @@ export default function App() {
                 <p className="footer__lede">{t.close.lede}</p>
               </div>
               <div className="span-3 start-7 footer__col"><h3>{t.nav.apps}</h3><ul><li><a href="#station">{t.nav.station}</a></li><li><a href="#journey">{t.nav.drivers}</a></li><li><a href="#display">{t.nav.display}</a></li></ul></div>
-              <div className="span-3 start-10 footer__col"><h3>{t.nav.product}</h3><ul><li><a href="#overview">{t.nav.overview}</a></li><li><a href="#questions">{t.nav.questions}</a></li></ul></div>
+              <div className="span-3 start-10 footer__col"><h3>{t.nav.product}</h3><ul><li><a href="#modes">{t.nav.modes}</a></li><li><a href="#overview">{t.nav.overview}</a></li><li><a href="#questions">{t.nav.questions}</a></li></ul></div>
             </div>
             <div className="footer__legal">
               <span>&copy; 2026 EVQ</span>

@@ -1,9 +1,13 @@
 import Icon, { Badge } from './Icon.jsx'
 import { useFlip } from './motion.jsx'
-import { actions, time, useQueue, waiting } from '../store.js'
+import { actions, hold, time, useQueue, waiting } from '../store.js'
 import { t } from '../copy.js'
 
-function Charger({ c, clock }) {
+// a setting that is on, drawn read-only (self-service: the design system's settings row)
+export const NozzleCall = () => <p className="q-setting"><i aria-hidden="true" />Call the next driver when the nozzle is returned</p>
+
+// Staff actions only in Attendant mode; in self-service the same moments read as lines (README, Station modes)
+function Charger({ c, clock, s }) {
   const head = (status) => (
     <div className="q-chg__head">
       <b className="q-num">{c.id}</b>
@@ -26,7 +30,9 @@ function Charger({ c, clock }) {
       <article className="q-chg" data-status="held">
         {head('Available')}
         <p className="q-chg__line">Held for <b className="q-num">{c.n}</b> · notified</p>
-        <button className="q-btn q-btn--s q-btn--sm" type="button" onClick={() => actions.validate(c.id)}><Icon n="qr" />Validate {c.n}</button>
+        {s.attendant
+          ? <button className="q-btn q-btn--s q-btn--sm" type="button" onClick={() => actions.validate(c.id)}><Icon n="qr" />Validate {c.n}</button>
+          : <p className="q-chg__ro"><Icon n="clock" />Hold expires <span className="q-num">{hold(s, 300)}</span></p>}
       </article>
     )
   }
@@ -35,7 +41,9 @@ function Charger({ c, clock }) {
       <article className="q-chg" data-status="assigned">
         {head('Assigned')}
         <p className="q-chg__line"><span className="q-plate q-num">{c.plate}</span><span><b className="q-num">{c.n}</b> · plugged in · payment OK</span></p>
-        <button className="q-btn q-btn--p q-btn--sm" type="button" onClick={() => actions.start(c.id)}><Icon n="bolt" />Start session</button>
+        {s.attendant
+          ? <button className="q-btn q-btn--p q-btn--sm" type="button" onClick={() => actions.start(c.id)}><Icon n="bolt" />Start session</button>
+          : <p className="q-chg__ro"><Icon n="users" />Driver starts from the app</p>}
       </article>
     )
   }
@@ -57,7 +65,8 @@ function Charger({ c, clock }) {
   )
 }
 
-// The Station App, live: the operator's queue beside the charger grid. Every button works on the shared queue.
+// The Station App, live: the operator's queue beside the charger grid, its mode in the top bar. Every button works on
+// the shared queue.
 export function StationApp() {
   const s = useQueue()
   const wait = waiting(s)
@@ -69,10 +78,10 @@ export function StationApp() {
       <header className="q-app__bar" lang={t.mock}>
         <span className="q-app__brand"><span className="q-app__mark" aria-hidden="true"><Icon n="bolt" /></span>EVQ Station</span>
         <span className="q-app__site">SPKLU Senayan · <span className="q-num">{time(s.clock)}</span></span>
-        <label className="q-switch">
-          <input type="checkbox" role="switch" checked={s.auto} onChange={(e) => actions.setAuto(e.target.checked)} />
+        <label className="q-switch q-mode" data-on={s.attendant || undefined}>
+          <input type="checkbox" role="switch" checked={s.attendant} onChange={(e) => actions.setAttendant(e.target.checked)} />
           <span className="q-switch__track" aria-hidden="true" />
-          Auto-call
+          Attendant mode
         </label>
       </header>
       <div className="q-app__body">
@@ -82,7 +91,7 @@ export function StationApp() {
               <p className="q-h">Queue</p>
               <p className="q-sub"><span className="q-num">{s.queue.length}</span> in queue · next wait ~<span className="q-num">{wait[0] ? wait[0].eta : 0} min</span></p>
             </div>
-            <button className="q-btn q-btn--p" type="button" onClick={actions.callNext}><Icon n="bell" />Call next</button>
+            {s.attendant ? <button className="q-btn q-btn--p" type="button" onClick={actions.callNext}><Icon n="bell" />Call next</button> : <NozzleCall />}
           </div>
           <ul className="q-rows" ref={rows} lang={t.mock}>
             {s.queue.map((t) => (
@@ -105,7 +114,7 @@ export function StationApp() {
           </dl>
           <p className="q-alert" lang={t.mock}><Icon n="alert" /><span><b>Charger 05 stopped: connector fault.</b> Session for B 2201 KLM ended at 31%.</span></p>
           <div className="q-grid" lang={t.mock}>
-            {s.chargers.map((c) => <Charger c={c} clock={s.clock} key={c.id + c.status} />)}
+            {s.chargers.map((c) => <Charger c={c} clock={s.clock} s={s} key={c.id + c.status} />)}
           </div>
         </div>
       </div>

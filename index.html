@@ -12,6 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f4f7fa">
+<!-- the theme before the first paint: the stored choice, else the device's setting (src/theme.js switches it) -->
+<script>(function(){var h=document.documentElement,s;try{s=localStorage.getItem('evq-theme')}catch(e){}h.dataset.theme=s==='dark'||s==='light'?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(h.dataset.theme==='dark')document.querySelector('meta[name="theme-color"]').content='#101820'})()</script>
 <!-- <link rel="canonical" href="https://[the client's domain]/"> -->
 <!-- <link rel="alternate" hreflang="en|id"> for this page and /id/ wait for the canonical domain too: they need absolute URLs.
      The Indonesian page is generated from this head at build (vite.config.js, indonesian-page). -->
@@ -41,6 +43,20 @@
   --display-tracking-xl: -0.045em;
   --ly-scale: 0.97;
 }
+</style>
+<!-- the dark theme: the EVQ design system's dark tokens (bg slate-900, surface slate-800, text #F2F6F9, secondary
+     #9FB0BD, primary green-500 on Midnight) through start.mjs brand; the lit ground a slate step (between slate-400 and slate-300, lit
+     behind the dark UI as the kit's grounds are: 3:1 over its cards), its accent the system's dark info blue. Before backgrounds.js, which reads the palette. -->
+<style>
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --p-bg: #101820; --p-surface: #172b3a; --p-ink: #f2f6f9; --p-muted: #9fb0bd;
+  --p-accent: #20c997; --p-accent-ink: #101820; --p-action: #20c997; --p-action-ink: #101820;
+  --p-inv-bg: #f2f6f9; --p-inv-surface: #e0e4e8; --p-inv-ink: #101820; --p-inv-muted: #5c636a;
+  --p-inv-accent: #101820; --p-inv-accent-ink: #f2f6f9; --p-inv-action: #101820; --p-inv-action-ink: #f2f6f9;
+}
+html[data-theme="dark"][data-ground] { --ground-bg: #8b9aa6; --ground-surface: #9dabb6; --ground-ink: #101820; --ground-muted: #141e28; --ground-accent: #6aaef0; --ground-light: #b8c4cd; }
 </style>
 <link rel="stylesheet" href="/assets/ui/base.css">
 <link rel="stylesheet" href="/assets/diagrams/diagram.css">

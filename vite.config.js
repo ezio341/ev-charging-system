@@ -20,11 +20,11 @@ const entryFirst = {
 // The app reads <html lang> and picks its strings (src/copy.js).
 const ID_HEAD = [
   ['<html lang="en"', '<html lang="id"'],
-  ['EVQ: charging queue software for EV stations', 'EVQ: aplikasi antrean pengisian daya untuk SPKLU'],
+  ['EVQ: charging queue software for EV stations', 'EVQ: aplikasi antrean charging untuk SPKLU'],
   ["EVQ runs one charging queue across the driver's phone, the operator's Station App and a public Queue Display.",
-    'EVQ menjalankan satu antrean pengisian daya di ponsel pengemudi, Station App milik operator, dan Queue Display publik.'],
+    'EVQ menjalankan satu antrean charging di ponsel pengemudi, Station App milik operator, dan Queue Display publik.'],
   ["One charging queue on the driver's phone, the Station App and the Queue Display.",
-    'Satu antrean pengisian daya di ponsel pengemudi, Station App, dan Queue Display.'],
+    'Satu antrean charging di ponsel pengemudi, Station App, dan Queue Display.'],
   ['content="share.jpg"', 'content="../share-id.jpg"'],
 ]
 const toIndonesian = (html) => {

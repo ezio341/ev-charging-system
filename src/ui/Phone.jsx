@@ -3,7 +3,7 @@ import { hold, session, useQueue } from '../store.js'
 import { t } from '../copy.js'
 
 // One driver's session, as the design system tells it: A-018, B 7781 PQR, Charger 03, SPKLU Senayan.
-function Frame({ at, label, children }) {
+export function Frame({ at, label, children }) {
   return (
     <div className="ui ui-evq q q-phone" role="img" aria-label={label}>
       <div className="q-scr" lang={t.mock}>
@@ -13,11 +13,11 @@ function Frame({ at, label, children }) {
     </div>
   )
 }
-const Top = ({ children }) => (
+export const Top = ({ children }) => (
   <div className="q-ph-top"><span><Icon n="chevron-left" /></span><b>{children}</b><span><Icon n="more" /></span></div>
 )
 const Stat = ({ k, v, unit }) => <div className="q-stat"><span>{k}</span><b className="q-num">{v}{unit && <small>{unit}</small>}</b></div>
-const Cta = ({ icon, children }) => <div className="q-cta">{icon && <Icon n={icon} />}{children}</div>
+export const Cta = ({ icon, children }) => <div className="q-cta">{icon && <Icon n={icon} />}{children}</div>
 
 // the hold counts down every second, as on the design system's own screen
 function Turn() {

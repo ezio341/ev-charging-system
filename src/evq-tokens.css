@@ -84,7 +84,7 @@
   --q-sidebar-w: 248px;
   --q-font: Inter, "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.q[data-theme="dark"], .q [data-theme="dark"] {
+.q[data-theme="dark"], .q [data-theme="dark"], html[data-theme="dark"] .q {
   --q-bg: var(--q-slate-900);
   --q-surface: var(--q-slate-800);
   --q-surface-raised: #1F3546;

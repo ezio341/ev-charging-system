@@ -6,7 +6,7 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 
 /* the hero's lit frame (hero--collage): the page's sky ground with one soft light, as the kit's recipe draws it */
 .hero__art { background:
-    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, var(--ground-light, white)), transparent 70%),
     radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
     var(--ground-bg); }
 .hero__proof { font-size: var(--t-small); color: var(--muted); }
@@ -81,6 +81,8 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* the nav has no button: its words end on the .wrap's right line (SR-6) */
 @media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
 @media (max-width: 639px) { .hero__art > .ly-piece--main { top: 64px; } .hero__proof, .q-pause { font-size: 16px; } }
+/* the Indonesian lead runs a line longer at 390: the picture's floor 24px lower keeps the hero one screen */
+@media (max-width: 639px) { .hero .hero__art { min-height: 196px; } }
 @media (max-width: 359px) { .hero__art { min-height: 120px; } }
 
 /* the statement: its headline set large for the liquid-type moment, the three screens under it */
@@ -88,7 +90,9 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* the queue as cars beside the line, right-aligned and only as tall as the screen leaves */
 .il-scene--queue > svg.il { height: clamp(80px, 11svh, 140px); }
 
-.q-trio { margin-top: var(--s-6); }
+/* the lead's button 12px under it and the screens 24px under both, so the statement keeps one screen at 1440x900 */
+.sync-sub > .sync-lead > * + * { margin-top: var(--s-3); }
+.q-trio { margin-top: var(--s-5); }
 .q-trio .q-row { min-height: 48px; }
 
 /* #journey (pinned-chapters): each chapter's picture is the driver's phone at that step beside the session scene,
@@ -153,24 +157,30 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
    drawn whole, its crop the frame round it (.q-crop: a fragment run out through its panel's edge, under a fade) */
 .q-crop { display: contents; }
 .q-crop > .q-app { flex: 1 1 0; min-height: 0; }
+/* a landscape desk cuts the chargers' second row at the pane's foot: its cards' last line, a hold or who starts, is not
+   drawn rather than drawn half (the first row keeps its own) */
+@media (min-width: 1024px) and (orientation: landscape) { #station .q-pane--chargers .q-chg:nth-child(n+4) > .q-chg__ro { display: none; } }
 @media (max-width: 1023px) {
   .q-crop { display: flex; flex-direction: column; position: relative; margin-top: var(--s-7); overflow: hidden; background: var(--q-bg);
     border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-lg); }
   .q-crop > .q-app { flex: none; margin-top: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .q-crop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--q-bg)); pointer-events: none; }
 }
-@media (max-width: 639px) { #station { --hm: 2; } }
+@media (max-width: 639px) { #station, #modes { --hm: 2; } }
 
 /* #overview (the driver's side) and #operations (the station's): three cards a row, one screen each; every picture fills its panel */
 :is(#overview, #operations) .panel { --p-h: 300px; }
 :is(#overview, #operations) .panel > :is(.il-scene, .q-fig) { position: absolute; inset: 0; }
 :is(#overview, #operations) .q-fig--sheet > p { color: var(--q-text); }
+/* in the dark theme the sheet's words, drawn on the panel's lit ground, take the ground's ink (light ink on it read 2.7:1) */
+html[data-theme="dark"] :is(#overview, #operations) .q-fig--sheet > :is(b, p), html[data-theme="dark"] :is(#overview, #operations) .q-fig--sheet strong { color: var(--ground-ink); }
 /* the receipt: a raised fragment in the panel, its rows arriving 0.7 s apart (layout.js [data-ly-steps]) */
 :is(#overview, #operations) .panel > .q-fig--receipt { inset: var(--s-5); width: auto; }
-/* the notification over the car, and the fault card beside its charger */
+/* the notification over the car, and the fault card over its charger */
 :is(#overview, #operations) .q-note-card { position: absolute; z-index: 1; top: var(--s-4); left: var(--s-4); right: var(--s-4); }
 :is(#overview, #operations) .panel > .q-note-card ~ .il-scene { top: 84px; }
-:is(#overview, #operations) .panel > .q-fig--fault { inset: 0 104px 0 var(--s-4); width: auto; height: fit-content; margin-block: auto; padding: var(--s-4); gap: var(--s-2); }
+/* the fault card centred in its panel (equal ground each side), its charger standing behind its right edge */
+:is(#overview, #operations) .panel > .q-fig--fault { z-index: 1; inset: 0; width: min(100% - 120px, 340px); height: fit-content; margin: auto; padding: var(--s-4); gap: var(--s-2); }
 :is(#overview, #operations) .panel > .il-fault { position: absolute; right: 24px; bottom: var(--s-4); width: 64px; height: auto; }
 /* three across from 1024 (the pictures are made for a 300px panel, so the kit's 1024-1279 two-up rule for span-4
    panels is not needed); text beside the panel from 640 to 1023 (the kit's collage demo); stacked on a phone */
@@ -180,7 +190,7 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
 /* a 272px card, or a short desk window's 200px panel (from 1280, under 800px tall): the fault card's words at 14px beside
    a slimmer pillar, so its alert and its three ways out stay inside the panel */
 @media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape), (min-width: 1280px) and (max-height: 799px) {
-  :is(#overview, #operations) .panel > .q-fig--fault { inset: 0 76px 0 var(--s-3); padding: var(--s-3); font-size: 14px; }
+  :is(#overview, #operations) .panel > .q-fig--fault { width: min(100% - 88px, 340px); padding: var(--s-3); font-size: 14px; }
   :is(#overview, #operations) .q-fig--fault .q-fig__sub { font-size: 12px; line-height: 16px; }
   :is(#overview, #operations) .q-fig--fault .q-fig__btns span { height: 32px; }
   :is(#overview, #operations) .panel > .il-fault { right: var(--s-4); width: 52px; }
@@ -203,7 +213,7 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
 @media (max-width: 359px) {
   :is(#overview, #operations) .panel > :is(.q-fig--receipt, .q-fig--fault) { padding-inline: var(--s-3); font-size: 14px; }
   :is(#overview, #operations) .card:has(.q-fig--fault) .panel { --p-h: auto; }
-  :is(#overview, #operations) .panel > .q-fig--fault { position: relative; inset: auto; margin: var(--s-3); }
+  :is(#overview, #operations) .panel > .q-fig--fault { position: relative; inset: auto; width: auto; margin: var(--s-3); }
   :is(#overview, #operations) .panel > .il-fault { position: static; display: block; width: 48px; margin: 0 var(--s-4) var(--s-3) auto; }
 }
 
@@ -252,9 +262,9 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
    the screen into the display's. The headline goes to one line, sized by what the screen leaves (552px is the padding,
    the line, the gaps and the compact screens) and by the line's width (12em in the .wrap); the line takes the row, the
    three screens compact as on a short 1024. Under about 608px tall the 56px floor leaves the screens a little past it. */
-@media (min-width: 1280px) and (max-height: 799px), (min-width: 1024px) and (max-height: 767px) {
+@media (min-width: 1280px) and (max-height: 859px), (min-width: 1024px) and (max-height: 767px), (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
   #sync .mo-lt__type { max-width: none; font-size: max(56px, min(9vw, 100svh - 552px, min(100vw - 160px, 1280px) / 12)); }
-  .sync-sub > p { grid-column: 1 / -1; }
+  .sync-sub > .sync-lead { grid-column: 1 / -1; }
   .q-trio { margin-top: var(--s-5); }
   .q-trio .q-row { min-height: 44px; padding-block: 6px; }
   .q-trio > .q-piece { padding: 20px; min-height: 0; }
@@ -290,14 +300,18 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
   #questions .faq { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
-  /* three across, the road in the sixth cell */
+  /* three across, the road in the sixth cell; the heading and its lead on one row */
+  #questions .section-head { display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: baseline; max-width: none; }
+  #questions .section-head > * { margin: 0; grid-column: 1 / span 3; }
+  #questions .section-head > p { grid-column: 4 / -1; }
+  #questions .section-head:lang(id) > * { grid-column: 1 / -1; }
   #questions .faq { display: contents; }
   #questions .grid--top { row-gap: 0; }
   #questions .section-head { grid-column: 1 / -1; margin-bottom: var(--s-6); }
   #questions .faq > .faq__item { grid-column: span 4; padding: 0 0 var(--s-4); }
   #questions .road-panel { grid-column: span 4; order: 1; align-self: end; }
   /* the line beside the three screens takes the row when the cars are hidden; the three screens closer */
-  .sync-sub > p { grid-column: 1 / -1; }
+  .sync-sub > .sync-lead { grid-column: 1 / -1; }
   .q-trio { margin-top: var(--s-5); }
   .q-trio .q-row { min-height: 44px; padding-block: 6px; }
   .q-trio > .q-piece { padding: 20px; min-height: 0; }
@@ -393,20 +407,102 @@ main > #journey.is-live > .mo-pc__grid { flex: none; }
   #operations:lang(id) .panel { --p-h: 288px; }
   #operations:lang(id) .card:has(.q-fig--fault) .panel { --p-h: 348px; }
 }
-/* two Indonesian answers take a third line: under 760 tall on a desk the answers sit 16px apart, not 24, so the list
-   ends where the English one does. On a tall portrait screen the overview's heading takes three lines, so its panels
+/* the answers run long (the first answers the station modes): under 760 tall on a desk they sit 16px apart, not 24. On a tall portrait screen the overview's heading takes three lines, so its panels
    and the road are drawn shorter. */
 @media (min-width: 1024px) and (max-height: 759px) {
-  #questions:lang(id) .faq > .faq__item { padding-block: var(--s-4); }
-  #questions:lang(id) .faq > .faq__item:first-child { padding-top: 0; }
+  #questions .faq > .faq__item { padding-block: var(--s-4); }
+  #questions .faq > .faq__item:first-child { padding-top: 0; }
 }
 @media (min-width: 1024px) and (orientation: portrait) {
   #overview:lang(id) .panel { --p-h: 280px; }
   #questions:lang(id) .road-panel { --p-h: clamp(300px, 28svh, 480px); }
 }
-/* the Indonesian hero at 320: its button fits one line with 20px sides, and its lead runs a sixth line, so the picture
-   gives up 24px to keep the hero within one screen */
+/* the hero at 320: the leads run six lines, so the picture gives up 24px and the proof line goes (the 5-minute hold is
+   the journey's second step and the station's first card); the Indonesian button fits one line with 20px sides */
 @media (max-width: 359px) {
   .hero:lang(id) .btn-row > .btn { white-space: nowrap; height: var(--btn-h); padding-inline: 20px; }
-  .hero:lang(id) .hero__art { min-height: 96px; }
+  .hero .hero__art { min-height: 96px; }
+  .hero__proof { display: none; }
+  /* the three screens 16px in, so #sync, with its button, stays two screens */
+  .q-trio > .q-piece { padding: 16px; min-height: 0; }
 }
+
+/* #modes (split-text-left): the comparison as a plain table in the place of the recipe's facts; the frame lit like the
+   journey's. A frame 480px wide or more holds the driver's phone, drawn whole at a scale (as the journey's), beside the
+   Station App panel; a narrower one keeps the panel whole on top and the phone under it, cut by the frame's foot. */
+.modes-table { width: 100%; border-collapse: collapse; font-size: var(--t-small); line-height: 1.45; }
+.modes-table :is(th, td) { text-align: left; vertical-align: top; padding: 10px var(--s-3) 10px 0; border-top: 1px solid var(--line); }
+.modes-table thead :is(th, td) { border-top: 0; padding-top: 0; font-weight: 600; }
+.modes-table tbody th { width: 26%; font-weight: 500; color: var(--muted); }
+@media (max-width: 639px) { .modes-table { font-size: 16px; } }
+#modes .modes-frame { background: var(--ground-bg); border-color: transparent; padding: var(--s-5); container-type: inline-size; }
+.modes-pair { display: flex; align-items: center; justify-content: center; gap: var(--s-4); width: 100%; }
+.modes-phone { --s: .7; flex: none; width: calc(300px * var(--s)); height: calc(618px * var(--s)); }
+.modes-phone > .q-phone { transform: scale(var(--s)); transform-origin: 0 0; }
+.modes-pair > .q-sap { flex: 1 1 0; min-width: 0; max-width: 560px; }
+@container (max-width: 599px) { .modes-phone { --s: .5; } }
+/* under 360px the three columns' longest words no longer fit: each row's name goes across the top, the two modes under it */
+@media (max-width: 359px) {
+  .modes-table, .modes-table > :is(thead, tbody) { display: block; }
+  .modes-table tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-3); border-top: 1px solid var(--line); }
+  .modes-table thead tr { border-top: 0; }
+  .modes-table :is(th, td) { border-top: 0; padding-right: 0; }
+  .modes-table thead td { grid-column: 1 / -1; padding: 0; }
+  .modes-table tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
+}
+@container (max-width: 479px) {
+  /* the panel on top; the phone takes what the frame has left, 200px at least, up to whole */
+  .modes-pair { flex-direction: column-reverse; align-items: stretch; align-self: stretch; justify-content: flex-end; }
+  .modes-pair > .q-sap { flex: none; max-width: none; }
+  .modes-phone { --s: .7; align-self: center; flex: 1 0 200px; height: auto; min-height: 0; max-height: calc(618px * var(--s)); margin-bottom: calc(-1 * var(--s-5)); }
+}
+/* a phone: the section two screens (as #station), its spare height to the frame rather than under it */
+@media (max-width: 639px) { #modes > .wrap > .grid { flex: 1 0 auto; grid-template-rows: auto 1fr; } }
+/* a short desk (from 1280 under 800px tall, from 1024 to 1279 on a laptop screen) takes two screens, as the cards do,
+   and a tall portrait one: #station's composition, the heading beside the lead and the table, the frame across the row
+   under them with the phone larger */
+@media (min-width: 1280px) and (max-height: 799px), (min-width: 1024px) and (max-width: 1279px) and (max-height: 899px) and (orientation: landscape), (min-width: 1024px) and (orientation: portrait) {
+  #modes .modes-text { display: contents; }
+  #modes .modes-text > h2 { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+  #modes .modes-text > .t-lead { grid-column: 7 / -1; grid-row: 1; margin: 0; }
+  #modes .modes-table { grid-column: 7 / -1; grid-row: 2; margin-top: var(--s-5); }
+  #modes .modes-frame { grid-column: 1 / -1; grid-row: 3; --ratio: 0px; margin-top: var(--s-6); }
+  #modes .modes-phone { --s: .8; }
+}
+@media (min-width: 1024px) and (orientation: portrait) { #modes .modes-phone { --s: .76; } }
+@media (min-width: 1280px) and (max-height: 799px), (min-width: 1024px) and (max-width: 1279px) and (max-height: 899px) and (orientation: landscape) {
+  #modes { --h: 2; }
+  #modes > .wrap > .grid { flex: none; }
+}
+/* #sync: where the lead takes the row, its button stands beside it */
+@media (min-width: 1280px) and (max-height: 859px), (min-width: 1024px) and (max-height: 767px), (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
+  /* on the section's own column lines (subgrid), so both start on a line */
+  .sync-sub > .sync-lead { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+  .sync-sub > .sync-lead > * { margin: 0; grid-column: 1 / span 9; }
+  .sync-sub > .sync-lead > :last-child { grid-column: 10 / -1; }
+  .sync-sub > .sync-lead:lang(id) > * { grid-column: 1 / span 7; }
+  .sync-sub > .sync-lead:lang(id) > :last-child { grid-column: 8 / -1; }
+  .sync-sub > .sync-lead .btn { white-space: nowrap; }
+}
+/* and on a phone 12px apart, so the longer Indonesian list stays under one and a half screens (framed once, the footer
+   not in its frame) */
+@media (min-width: 1024px) and (max-height: 699px), (max-width: 639px) {
+  #questions .faq > .faq__item { padding-block: var(--s-3); }
+  #questions .faq > .faq__item:first-child { padding-top: 0; }
+}
+/* the Indonesian answers at 1024 to 1279 on a laptop screen: the first, the longest, runs down the first column, the
+   road under the second and the fourth under the third, so the three columns end together */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 860px) {
+  #questions:lang(id) .faq > .faq__item:nth-child(1) { grid-column: 1 / span 4; grid-row: 2 / span 2; }
+  #questions:lang(id) .faq > .faq__item:nth-child(2) { grid-column: 5 / span 4; grid-row: 2; }
+  #questions:lang(id) .faq > .faq__item:nth-child(3) { grid-column: 9 / span 4; grid-row: 2; }
+  #questions:lang(id) .faq > .faq__item:nth-child(4) { grid-column: 9 / span 4; grid-row: 3; }
+  #questions:lang(id) .road-panel { grid-column: 5 / span 4; grid-row: 3; }
+}
+
+/* the theme switch (theme.js): a nav link drawn as a button, its glyph on a desk with its words kept for screen readers,
+   its words beside the glyph in the phone menu (the menu's 56px row) */
+.nav__theme { border: 0; background: none; font: inherit; cursor: pointer; }
+.nav__theme > svg { width: 18px; height: 18px; flex: none; }
+@media (min-width: 1024px) { .nav__theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (max-width: 1023px) { .nav.is-open .nav__theme { gap: var(--s-3); justify-content: flex-start; } }
