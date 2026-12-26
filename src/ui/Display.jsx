@@ -1,4 +1,5 @@
 import Icon from './Icon.jsx'
+import Logo from './Logo.jsx'
 import { Roll, useFlip } from './motion.jsx'
 import { time, upNext, useQueue } from '../store.js'
 import { t } from '../copy.js'
@@ -18,7 +19,8 @@ export default function Display() {
       aria-label={t.display.label(s.serving.n, s.serving.charger)}>
       <div className="q-display__canvas" lang={t.mock}>
         <header className="q-d__head">
-          <b>SPKLU Senayan</b>
+          <Logo n="volt" />
+          <b>SPKLU Sagara</b>
           <span>6 chargers · DC 120 kW & AC 22 kW</span>
           <time className="q-num">{time(s.clock)}</time>
         </header>

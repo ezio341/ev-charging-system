@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-sentra="volt" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sentra Volt: charging queue software for EV stations</title>
+<meta name="description" content="Sentra Volt runs one charging queue across the driver's phone, the operator's Station App and a public Queue Display.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sentra Volt: charging queue software for EV stations">
+<meta property="og:description" content="One charging queue on the driver's phone, the Station App and the Queue Display.">
+<meta property="og:image" content="/share-volt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-volt.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f7fa">
+<!-- the theme before the first paint: the stored choice, else the device's setting (src/theme.js switches it) -->
+<script>(function(){var h=document.documentElement,s;try{s=localStorage.getItem('sentra-theme')}catch(e){}h.dataset.theme=s==='dark'||s==='light'?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(h.dataset.theme==='dark')document.querySelector('meta[name="theme-color"]').content='#08203c'})()</script>
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<!-- <link rel="alternate" hreflang="en|id"> for this page and /id/volt/ wait for the canonical domain too: they need absolute URLs.
+     The Indonesian page is generated from this head at build (vite.config.js, indonesian-page). -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Poppins and Inter are the brand book's own pair -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<!-- the palette, both themes and the type: public/brand.css, before backgrounds.js, which reads it -->
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+<!-- The app renders into <body> synchronously, then the kit's modules run on its markup: module scripts run in
+     document order, so volt.jsx stays first. They sit in <head> because React owns every child of <body>. -->
+<script type="module" src="/src/volt.jsx"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/diagrams/mount.js"></script>
+</head>
+<body></body>
+</html>

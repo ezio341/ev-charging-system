@@ -21,6 +21,25 @@ const P = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
   play: '<path d="M7 4.5v15l12-7.5z"/>',
+  // the ecosystem home's (the product cards' own set)
+  fork: '<path d="M7 3v7a3 3 0 0 1-6 0V3M4 3v18M19 21V3c-3 1-4 5-4 9h4"/>',
+  bike: '<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M9 6h3"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
+  door: '<path d="M6 21V3h12v18M3 21h18M14 12h.01"/>',
+  snow: '<path d="M12 2v20M4 7l16 10M20 7 4 17"/>',
+  drop: '<path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z"/>',
+  lift: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M7 13l1.500-2L10 13M14 11l1.500 2L17 11"/>',
+  fire: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4-4z"/>',
+  screen: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  trend: '<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',
+  doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  store: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5"/>',
+  bill: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l1-1"/>',
+  api: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  wifi: '<path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M2 8.5a15 15 0 0 1 20 0"/>',
 }
 
 export const iconPaths = P
@@ -34,7 +53,7 @@ export default function Icon({ n, size }) {
 
 const TONE = {
   Available: ['success', 'check-circle'], Charging: ['info', 'bolt'], Occupied: ['neutral', 'plug'],
-  Waiting: ['warning', 'clock'], Assigned: ['primary', 'user-check'], Completed: ['success', 'check'],
+  Waiting: ['warning', 'clock'], Assigned: ['assigned', 'user-check'], Completed: ['success', 'check'],
   Offline: ['neutral', 'wifi-off'], Maintenance: ['warning', 'wrench'], Failed: ['danger', 'alert'],
   Cancelled: ['neutral', 'x-circle'], 'At charger': ['primary', 'plug'], Notified: ['info', 'bell'],
 }

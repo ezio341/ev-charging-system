@@ -14,7 +14,7 @@ export default function Trio() {
     <div className="grid q-trio" data-live={s.live || undefined}>
       <div className="ui ui-evq q q-piece span-4" role="group" aria-label={t.sync.trioQueue}>
         <div className="q-pane__head" lang={t.mock}>
-          <div><p className="q-h">Queue</p><p className="q-sub">EVQ Station · <span className="q-num">{s.queue.length}</span> in queue</p></div>
+          <div><p className="q-h">Queue</p><p className="q-sub">SPKLU Sagara · <span className="q-num">{s.queue.length}</span> in queue</p></div>
           {s.attendant ? <button className="q-btn q-btn--p" type="button" onClick={actions.callNext}><Icon n="bell" />Call next</button> : <NozzleCall />}
         </div>
         <ul className="q-rows" ref={rows} lang={t.mock}>
@@ -28,13 +28,13 @@ export default function Trio() {
         </ul>
       </div>
       <div className="ui ui-evq q q-piece q-piece--display span-4" data-theme="dark" role="img" aria-label={t.sync.trioDisplay(n, charger)}>
-        <p className="q-piece__top" lang={t.mock}><span>SPKLU Senayan</span><time className="q-num">{time(s.clock)}</time></p>
+        <p className="q-piece__top" lang={t.mock}><span>SPKLU Sagara</span><time className="q-num">{time(s.clock)}</time></p>
         <span className="q-d__label" lang={t.mock}>Now serving</span>
         <b className="q-piece__hero q-num" lang={t.mock}><Roll>{n}</Roll></b>
         <p className="q-piece__go" lang={t.mock}>Go to <i className="q-num"><Roll>{`Charger ${charger}`}</Roll></i></p>
       </div>
       <div className="ui ui-evq q q-piece q-piece--phone span-4" role="img" aria-label={t.sync.trioPhone(n, charger)}>
-        <p className="q-piece__top" lang={t.mock}><span><span className="q-app__mark" aria-hidden="true"><Icon n="bolt" /></span>EVQ</span><span>now</span></p>
+        <p className="q-piece__top" lang={t.mock}><span><span className="q-app__mark" aria-hidden="true"><Icon n="bolt" /></span>Sentra Volt</span><span>now</span></p>
         <b className="q-piece__title" lang={t.mock}><span className="q-num"><Roll>{n}</Roll></span> · It's your turn</b>
         <p className="q-piece__body" lang={t.mock}>Go to <b className="q-num"><Roll>{`Charger ${charger}`}</Roll></b>. We'll hold it for you for 5 minutes.</p>
         <p className="q-piece__hold" lang={t.mock}><Icon n="clock" /><span className="q-num">05:00</span><span>Navigate</span></p>

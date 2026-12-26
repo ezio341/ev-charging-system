@@ -1,0 +1,39 @@
+/* The page's palette and type on all four pages: the sentra ecosystem design system's tokens through start.mjs brand
+   (bg slate-50, surface, ink, muted slate-500), the ink on the accent as the brand book asks (text on an orange or a
+   Volt fill is ink, never white). Linked after the kit's sheets (layout.css resets --ly-scale) and before
+   backgrounds.js, which reads the palette. One ink, one dot: the ecosystem's primary is ink and its dot orange; a page of
+   one product (html[data-sentra]) takes that product's colour.
+   Type: Poppins and Inter, pinned by the brand book (they win over a dealt pairing). */
+:root {
+  --p-bg: #f5f7fa; --p-surface: #ffffff; --p-ink: #011c3f; --p-muted: #56697f;
+  --p-accent: #f77600; --p-accent-ink: #011c3f; --p-action: #011c3f; --p-action-ink: #ffffff;
+  --p-inv-bg: #011c3f; --p-inv-surface: #0f2a4b; --p-inv-ink: #f5f7fa; --p-inv-muted: #909db0;
+  --p-inv-accent: #f77600; --p-inv-accent-ink: #011c3f; --p-inv-action: #f5f7fa; --p-inv-action-ink: #011c3f;
+  --font-display: Poppins, "Segoe UI", system-ui, sans-serif;
+  --font-text: Inter, "SF Pro Text", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.9; /* Poppins runs a tenth wider than the kit's grotesk: the hero sizes, and the section headings with them */
+  --t-h2: clamp(25px, 1.72vw + 20.3px, 45px);
+}
+@media (max-width: 359px) { :root { --ly-scale: 0.86; } }
+html[data-sentra="volt"] {
+  --p-accent: #13b67b; --p-action: #13b67b; --p-action-ink: #011c3f;
+  --p-inv-accent: #13b67b; --p-inv-action: #13b67b; --p-inv-action-ink: #011c3f;
+}
+html[data-theme="light"] { color-scheme: light; }
+/* the kit's sky ground with the brand's one ink on it (13:1) */
+html[data-ground] { --ground-ink: #011c3f; --ground-muted: #33496a; }
+/* the dark theme: bg night, surface slate-800, text and text-secondary as the tokens' dark values. The lit ground is a
+   slate step (between slate-400 and slate-300), lit behind the dark UI as the kit's grounds are: 4:1 over its raised cards;
+   its accent the system's dark info blue */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --p-bg: #08203c; --p-surface: #0f2d52; --p-ink: #f5f7fa; --p-muted: #a3b6cc;
+  --p-action: #f5f7fa; --p-action-ink: #011c3f;
+  --p-inv-bg: #f5f7fa; --p-inv-surface: #e2e6ec; --p-inv-ink: #08203c; --p-inv-muted: #53657a;
+  --p-inv-accent: #08203c; --p-inv-accent-ink: #f5f7fa; --p-inv-action: #08203c; --p-inv-action-ink: #f5f7fa;
+}
+html[data-sentra="volt"][data-theme="dark"] { --p-action: #13b67b; }
+html[data-theme="dark"][data-ground] { --ground-bg: #8a9db3; --ground-surface: #9cadc0; --ground-ink: #08203c; --ground-muted: #0c2442; --ground-accent: #6aaef0; --ground-light: #b8c6d6; }

@@ -1,22 +1,23 @@
-import { useState } from 'react'
+import { Arrow, Chevron, LangLink, MenuButton, ThemeButton } from './ui/Bar.jsx'
 import Display from './ui/Display.jsx'
 import Modes from './ui/Modes.jsx'
 import HeroArt from './ui/Hero.jsx'
 import Icon, { Badge } from './ui/Icon.jsx'
+import Logo from './ui/Logo.jsx'
 import { BatteryScene, FaultScene, HoldScene, QueueScene, RoadScene, SceneDefs, SessionScene } from './ui/Scene.jsx'
 import { screens } from './ui/Phone.jsx'
 import Station from './ui/Station.jsx'
 import Trio from './ui/Trio.jsx'
 import { actions } from './store.js'
 import { t } from './copy.js'
-import { isDark, setTheme } from './theme.js'
 
-/* type: software (page type software, site-kind software)
-   deal: hero collage (was triptych; re-dealt on the client's feedback), hero ground dots, nav nav-mega, close close-word,
-         footer footer-statement, rhythm surface-pairs, buttons tonal, mark stack, lit ground sky (sand was dealt first and
-         clashed with the client's cool slate and green), display ground bg-dusk
-   palette: the client's own (EVQ design system: slate-50 ground, Midnight ink, green accent) through
-            start.mjs brand; pairing manrope. The apps inside the frames keep the system's own Inter.
+/* type: software (page type software, site-kind software). This is the Sentra Volt page of the sentra ecosystem site;
+   the home page's deal is in src/home/Home.jsx.
+   deal: hero collage (was triptych; re-dealt on the client's feedback), hero ground dots, nav nav-mega, close close-word
+         (the sentra-volt logo's own word), footer footer-statement, rhythm surface-pairs, buttons tonal, the client's own
+         logo files in place of a dealt mark, lit ground sky, display ground bg-dusk
+   palette: the client's own (sentra ecosystem design system: slate-50 ground, ink #011C3F, Volt green) through start.mjs
+            brand, in public/brand.css. pairing: Poppins and Inter, pinned by the brand book over a dealt pairing.
    effect: grain-gradient in the display's [data-visual] frame
    moments: liquid-type on the statement in #sync; pinned-chapters on #journey
    motion: the queue itself, live from the first screen (in self-service a nozzle returns and the next driver is called
@@ -26,43 +27,13 @@ import { isDark, setTheme } from './theme.js'
    #modes: split-text-left (sections-library), the comparison table in the place of its facts, the lit frame holding
            the two Attendant mode mocks. */
 
-const Logo = () => (
-  <a className="nav__logo" href="#top"><span className="mark" data-mark="stack" aria-hidden="true" />EVQ</a>
-)
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
-)
-
+const Home = () => <a className="nav__logo" href="#top"><Logo n="volt" set="bar" h={32} eager /></a>
 // the kit's hub layout: one queue at the centre, the three apps that read it round it (pulsing)
 const HUB = {
   layout: 'hub',
   alt: t.operations.hubAlt,
   center: { label: t.operations.hub },
   spokes: [{ label: 'Mobile App' }, { label: 'Station App' }, { label: 'Queue Display' }],
-}
-
-// the other language's page: a plain link with the target's hreflang and lang (no toggle, nothing stored)
-const LangLink = ({ className, long }) => (
-  <a className={className} href={t.lang.href} hrefLang={t.lang.hreflang} lang={t.lang.hreflang}>
-    {long ? t.lang.long : <>{t.lang.short}<span className="sr-only"> · {t.lang.long}</span></>}
-  </a>
-)
-
-// the theme switch, the nav's last item: a moon or a sun on a desk (its words for screen readers), its words in the
-// phone menu; the words name what a press does
-function ThemeButton() {
-  const [dark, setDark] = useState(isDark)
-  const flip = () => { setTheme(dark ? 'light' : 'dark'); setDark(!dark) }
-  return (
-    <button className="nav__link nav__theme" type="button" onClick={flip}>
-      <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        {dark
-          ? <><circle cx="9" cy="9" r="3.25" /><path d="M9 1.75v1.5M9 14.75v1.5M1.75 9h1.5M14.75 9h1.5M3.87 3.87l1.06 1.06M13.07 13.07l1.06 1.06M3.87 14.13l1.06-1.06M13.07 4.93l1.06-1.06" /></>
-          : <path d="M15.25 10.9A6.5 6.5 0 0 1 7.1 2.75a6.5 6.5 0 1 0 8.15 8.15Z" />}
-      </svg>
-      <span className="nav__theme-label">{t.nav.theme(dark)}</span>
-    </button>
-  )
 }
 
 const Card = ({ c: [title, line], children }) => (
@@ -80,10 +51,10 @@ export default function App() {
       <header className="nav">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">{t.nav.skip}</a>
-          <Logo />
+          <Home />
           <nav className="nav__links" aria-label={t.nav.label}>
             <div className="nav__item">
-              <a className="nav__link" href="#station">{t.nav.station} <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+              <a className="nav__link" href="#station">{t.nav.station} <Chevron /></a>
               <div className="nav__menu">
                 <div className="wrap grid">
                   <div className="menu-col span-3">
@@ -114,12 +85,11 @@ export default function App() {
             <div className="nav__item"><a className="nav__link" href="#display">{t.nav.display}</a></div>
             <div className="nav__item"><a className="nav__link" href="#overview">{t.nav.overview}</a></div>
             <div className="nav__item"><a className="nav__link" href="#questions">{t.nav.questions}</a></div>
-            <div className="nav__item"><LangLink className="nav__link nav__lang" /></div>
-            <div className="nav__item"><ThemeButton /></div>
+            <div className="nav__item"><a className="nav__link" href={t.home.href}>{t.home.name}</a></div>
+            <div className="nav__item"><LangLink t={t} className="nav__link nav__lang" /></div>
+            <div className="nav__item"><ThemeButton t={t} /></div>
           </nav>
-          <button className="nav__toggle" type="button" aria-expanded="false" aria-label={t.nav.menu}>
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          </button>
+          <MenuButton t={t} />
         </div>
       </header>
 
@@ -306,20 +276,20 @@ export default function App() {
               <div><h2 id="close-h">{t.close.h2}</h2><p className="t-lead">{t.close.lead}</p></div>
               <a className="btn btn--primary" href="#sync">{t.close.button}<Arrow /></a>
             </div>
-            <p className="close__word" aria-hidden="true">EVQ</p>
+            <div className="close__word" aria-hidden="true"><Logo n="volt" set="word" alt="" /></div>
           </div>
           <div className="closing__links">
             <div className="grid">
               <div className="span-4 stack-4">
-                <Logo />
+                <Home />
                 <p className="footer__lede">{t.close.lede}</p>
               </div>
               <div className="span-3 start-7 footer__col"><h3>{t.nav.apps}</h3><ul><li><a href="#station">{t.nav.station}</a></li><li><a href="#journey">{t.nav.drivers}</a></li><li><a href="#display">{t.nav.display}</a></li></ul></div>
-              <div className="span-3 start-10 footer__col"><h3>{t.nav.product}</h3><ul><li><a href="#modes">{t.nav.modes}</a></li><li><a href="#overview">{t.nav.overview}</a></li><li><a href="#questions">{t.nav.questions}</a></li></ul></div>
+              <div className="span-3 start-10 footer__col"><h3>{t.nav.product}</h3><ul><li><a href="#modes">{t.nav.modes}</a></li><li><a href="#overview">{t.nav.overview}</a></li><li><a href="#questions">{t.nav.questions}</a></li><li><a href={t.home.href}>{t.home.name}</a></li></ul></div>
             </div>
             <div className="footer__legal">
-              <span>&copy; 2026 EVQ</span>
-              <LangLink className="footer__lang" long />
+              <span>&copy; 2026 Sentra Volt</span>
+              <LangLink t={t} className="footer__lang" long />
             </div>
           </div>
         </div>

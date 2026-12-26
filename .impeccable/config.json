@@ -26,6 +26,15 @@
         ],
         "createdAt": "2026-12-19T18:40:18.539Z",
         "reason": "agent: fx-stat is a taste-skill kit component copied untouched and not used by this page (no reference in src or index.html); the kit must never be edited"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/home/home.css"
+        ],
+        "createdAt": "2026-12-26T22:20:06.757Z",
+        "reason": "client design system: the kitchen ticket's 4px status stripe on a 14px-radius card is copied from the client's own Dine card (.tk rule in the sentra ecosystem artifact)"
       }
     ]
   }

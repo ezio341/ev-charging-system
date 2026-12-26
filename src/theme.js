@@ -1,13 +1,13 @@
 // The page's theme is <html data-theme>, set before the first paint by index.html's head script (the stored choice,
-// else the device's setting). A switch stores the choice, so it holds across reloads and the other language's page.
+// else the device's setting). A switch stores the choice, so it holds across reloads and all four pages.
 const root = document.documentElement
-const BAR = { light: '#f4f7fa', dark: '#101820' }
+const BAR = { light: '#f5f7fa', dark: '#08203c' }
 
 export const isDark = () => root.dataset.theme === 'dark'
 
 export function setTheme(next) {
   root.dataset.theme = next
-  try { localStorage.setItem('evq-theme', next) } catch { /* storage off: this visit only */ }
+  try { localStorage.setItem('sentra-theme', next) } catch { /* storage off: this visit only */ }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[next])
   // the kit's pieces that read the palette when they mounted, refreshed the kit's own way:
   // backgrounds.js (data-mode and the grounds' strength) through its own detect()

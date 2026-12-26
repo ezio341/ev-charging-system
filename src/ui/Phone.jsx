@@ -2,7 +2,7 @@ import Icon, { Badge } from './Icon.jsx'
 import { hold, session, useQueue } from '../store.js'
 import { t } from '../copy.js'
 
-// One driver's session, as the design system tells it: A-018, B 7781 PQR, Charger 03, SPKLU Senayan.
+// One driver's session, as the design system tells it: A-018, B 7781 PQR, Charger 03, SPKLU Sagara.
 export function Frame({ at, label, children }) {
   return (
     <div className="ui ui-evq q q-phone" role="img" aria-label={label}>
@@ -65,7 +65,7 @@ function Charge() {
 export const screens = {
   join: (
     <Frame at="14:02" label={t.phone.join}>
-      <Top>SPKLU Senayan</Top>
+      <Top>SPKLU Sagara</Top>
       <p className="q-ph-meta"><Icon n="pin" />1.2 km · Open 24 h<Badge>Available</Badge></p>
       <div className="q-stats">
         <Stat k="In queue" v="7" />

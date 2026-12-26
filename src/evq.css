@@ -1,4 +1,4 @@
-/* The EVQ apps' own UI, drawn with the design system's tokens (evq-tokens.css) and its rules: Inter alone,
+/* The Sentra Volt apps' own UI, drawn with the design system's tokens (evq-tokens.css) and its rules: Inter alone,
    tabular numerals, cards flat with a border, shadows only on what floats, statuses as icon + word. */
 .q { font-family: var(--q-font); color: var(--q-text); -webkit-font-smoothing: antialiased; font-size: 14px; line-height: 20px; letter-spacing: 0; text-align: left; }
 .q *, .q *::before, .q *::after { box-sizing: border-box; }
@@ -17,8 +17,9 @@
 .q-bd[data-tone="warning"] { background: var(--q-warning-soft); color: var(--q-warning-text); }
 .q-bd[data-tone="danger"] { background: var(--q-danger-soft); color: var(--q-danger-text); }
 .q-bd[data-tone="primary"] { background: var(--q-primary-soft); color: var(--q-primary-text); }
+.q-bd[data-tone="assigned"] { background: var(--q-text); color: var(--q-bg); }
 .q-bd[data-tone="neutral"] { background: var(--q-neutral-soft); color: var(--q-text-secondary); }
-.q-plate { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: var(--q-radius-xs); background: var(--q-slate-900); color: #F2F6F9; font-size: 12px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.q-plate { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: var(--q-radius-xs); background: var(--q-slate-900); color: #F5F7FA; font-size: 12px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
 
 /* buttons: hover darkens the fill, pressed moves down 1px, focus is a 2px ring 2px off */
 .q-btn { height: var(--q-control-md); padding: 0 var(--q-space-16); border-radius: var(--q-radius-md); border: 1px solid transparent; font: 600 15px/1 var(--q-font); display: inline-flex; align-items: center; gap: var(--q-space-8); white-space: nowrap; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, transform .09s ease; }
@@ -34,7 +35,7 @@
 @media (max-width: 1023px) { .q .q-btn--sm { height: 44px; } }   /* a touch screen: 44px targets */
 
 /* the Station App window: its bar, the queue beside the chargers (the page's app frame) */
-.q-app { display: grid; grid-template-rows: auto minmax(0, 1fr); margin-top: var(--s-7); min-height: 0; background: var(--q-bg); border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-lg); overflow: hidden; }
+.q-app { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); margin-top: var(--s-7); min-height: 0; background: var(--q-bg); border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-lg); overflow: hidden; }
 .q-app__bar { display: flex; align-items: center; gap: var(--q-space-16); height: 56px; padding: 0 var(--q-space-24); background: var(--q-surface); border-bottom: 1px solid var(--q-border); }
 .q-app__brand { display: inline-flex; align-items: center; gap: var(--q-space-8); font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 .q-app__mark { width: 28px; height: 28px; border-radius: var(--q-radius-sm); background: var(--q-primary); color: var(--q-on-primary); display: inline-flex; align-items: center; justify-content: center; }
@@ -74,7 +75,7 @@
 .q-alert b { color: var(--q-danger-text); font-weight: 600; }
 .q-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--q-space-12); }
 .q-chg { display: flex; flex-direction: column; align-items: flex-start; gap: var(--q-space-8); padding: var(--q-space-16); min-height: 148px; background: var(--q-surface); border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); }
-.q-chg[data-status="assigned"] { border: 2px solid var(--q-primary); padding: 15px; }
+.q-chg[data-status="assigned"] { border: 2px solid var(--q-text); padding: 15px; }
 .q-chg__head { display: flex; align-items: center; gap: var(--q-space-8); width: 100%; }
 .q-chg__head > b { width: 32px; height: 32px; border-radius: var(--q-radius-sm); background: var(--q-surface-sunken); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
 .q-chg__head > span:first-of-type { color: var(--q-text-secondary); font-size: 12px; line-height: 16px; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -84,7 +85,7 @@
 .q-chg__code { color: var(--q-text-secondary); font-size: 12px; line-height: 16px; }
 .q-chg .q-btn { margin-top: auto; }
 .q-bar { width: 100%; height: 6px; margin-top: auto; border-radius: var(--q-radius-full); background: var(--q-surface-sunken); overflow: hidden; }
-.q-bar i { display: block; height: 100%; border-radius: inherit; background: var(--q-info); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.q-bar i { display: block; height: 100%; border-radius: inherit; background: var(--q-info); transform-origin: 0 50%; transition: transform .25s cubic-bezier(.22,1,.36,1); }
 /* (after the base rules, so the narrower window wins) */
 /* the Station App at the width of its own window: two panes, then stacked, then one column of chargers */
 .q-app { container: q-app / inline-size; }   /* named: the queue rows are a container of their own (q-rows) */
@@ -125,9 +126,9 @@
 @keyframes q-roll { from { opacity: 0; } }   /* the system's own swap, as a fade: a digit caught mid-swap stays inside its box */
 .q-roll { display: inline-flex; }
 .q-roll__c { display: inline-block; white-space: pre; }
-[data-live] .q-chg { animation: q-in .36s cubic-bezier(.22,1,.36,1); }
-[data-live] .q-roll__c { animation: q-roll .45s ease; }
-[data-live] .q-bd { animation: q-in .3s cubic-bezier(.22,1,.36,1); }
+[data-live] .q-chg { animation: q-in .25s cubic-bezier(.22,1,.36,1); }
+[data-live] .q-roll__c { animation: q-roll .25s ease; }
+[data-live] .q-bd { animation: q-in .25s cubic-bezier(.22,1,.36,1); }
 @media (prefers-reduced-motion: reduce) {
   [data-live] :is(.q-chg, .q-roll__c, .q-bd) { animation: none; }
   .q-bar i, .q-switch__track::after, .q-btn { transition-duration: .01s; }
@@ -153,8 +154,8 @@
 .q-list b { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
 .q-list span { color: var(--q-text-secondary); text-align: right; }
 .q-cta { height: var(--q-control-lg); flex: none; margin-top: auto; border-radius: var(--q-radius-md); background: var(--q-primary); color: var(--q-on-primary); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: var(--q-space-8); }
-.q-ticket { display: grid; gap: 2px; padding: var(--q-space-16); border-radius: var(--q-radius-xl); background: var(--q-slate-900); color: #F2F6F9; }
-.q-ticket span, .q-ticket p { font-size: 14px; line-height: 20px; color: #9FB0BD; }
+.q-ticket { display: grid; gap: 2px; padding: var(--q-space-16); border-radius: var(--q-radius-xl); background: var(--q-slate-900); color: #F5F7FA; }
+.q-ticket span, .q-ticket p { font-size: 14px; line-height: 20px; color: #A3B6CC; }
 .q-ticket > b { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -.02em; }
 .q-ticket strong { font-size: 28px; line-height: 32px; font-weight: 600; color: var(--q-green-400); }
 .q-ticket--paid > b { font-size: 32px; }
@@ -257,24 +258,24 @@
 /* a notification from the Mobile App over a scene */
 .q-note-card { display: flex; align-items: center; gap: var(--q-space-8); padding: 10px var(--q-space-12); background: var(--q-surface-raised); border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-md); font-size: 14px; line-height: 20px; font-weight: 500; }
 .q-note-card .q-app__mark { flex: none; }
-.q-menu-ticket { position: absolute; inset: 0; display: grid; align-content: center; gap: 2px; padding: var(--q-space-24); background: var(--q-slate-900); color: #F2F6F9; }
+.q-menu-ticket { position: absolute; inset: 0; display: grid; align-content: center; gap: 2px; padding: var(--q-space-24); background: var(--q-slate-900); color: #F5F7FA; }
 .q-menu-ticket b { font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -.03em; }
-.q-menu-ticket span { color: #9FB0BD; }
+.q-menu-ticket span { color: #A3B6CC; }
 
 /* ===== the illustration kit (the design system's own: tokens only, both themes) ===== */
 .q {
-  --il-car: var(--q-slate-800); --il-car-shade: var(--q-slate-900); --il-glass: #0B1218; --il-glint: rgb(255 255 255 / .24);
+  --il-car: var(--q-slate-800); --il-car-shade: var(--q-slate-900); --il-glass: #051730; --il-glint: rgb(255 255 255 / .24);
   --il-pillar: #FFFFFF; --il-pillar-side: var(--q-slate-100); --il-pillar-stroke: var(--q-slate-300);
   --il-ground: var(--q-slate-100); --il-bay: var(--q-slate-300);
-  --il-sky: #E6ECF1; --il-sky2: #DCE4EA; --il-road: var(--q-slate-200); --il-lane: #FFFFFF; --il-cable: var(--q-slate-700);
+  --il-sky: #E6ECF3; --il-sky2: #DDE5EE; --il-road: var(--q-slate-200); --il-lane: #FFFFFF; --il-cable: var(--q-slate-700);
   --il-shadow: rgb(16 24 32 / .14); --il-canopy: var(--q-slate-800); --il-tree: var(--q-green-100);
 }
 .q[data-theme="dark"], .q [data-theme="dark"], html[data-theme="dark"] .q {
-  --il-car: #DCE4EA; --il-car-shade: #9FB0BD; --il-glass: var(--q-slate-900); --il-glint: rgb(255 255 255 / .4);
-  --il-pillar: #2A4052; --il-pillar-side: #1F3546; --il-pillar-stroke: #5F778A;
-  --il-ground: #1F3546; --il-bay: #4A6275;
-  --il-sky: #1C3243; --il-sky2: #223A4C; --il-road: #22394B; --il-lane: #4A6275; --il-cable: #9FB0BD;
-  --il-shadow: rgb(0 0 0 / .45); --il-canopy: #2A4052; --il-tree: #10372E;
+  --il-car: #DDE5EE; --il-car-shade: #A3B6CC; --il-glass: var(--q-slate-900); --il-glint: rgb(255 255 255 / .4);
+  --il-pillar: #234468; --il-pillar-side: #183A63; --il-pillar-stroke: #6E8AAB;
+  --il-ground: #183A63; --il-bay: #3F6088;
+  --il-sky: #122F53; --il-sky2: #183A63; --il-road: #17365C; --il-lane: #3F6088; --il-cable: #A3B6CC;
+  --il-shadow: rgb(0 0 0 / .45); --il-canopy: #234468; --il-tree: #0C3F44;
 }
 svg.il { display: block; width: 100%; height: 100%; overflow: visible; }
 .il-shadow { fill: var(--il-shadow); }
@@ -286,7 +287,7 @@ svg.il { display: block; width: 100%; height: 100%; overflow: visible; }
 .il-head { fill: var(--q-green-200); }
 .il-tail { fill: var(--q-danger); }
 .il-port { fill: var(--q-primary); }
-.il-tire { fill: #0B1218; }
+.il-tire { fill: #051730; }
 .il-rim { fill: var(--q-slate-400); }
 .il-hub { fill: var(--q-slate-200); }
 .il-pillar { fill: var(--il-pillar); stroke: var(--il-pillar-stroke); stroke-width: 1.5; }

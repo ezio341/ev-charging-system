@@ -1,0 +1,94 @@
+/* What all four pages share beside the kit: the browser surfaces, the bar, the theme switch, the logos, the close and
+   the footer. */
+
+/* browser surfaces, from the palette */
+::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transparent; }
+
+/* the nav has no button: its words end on the .wrap's right line (SR-6) */
+@media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
+
+/* the close word is set at .86 line height: its glyphs rise above the line box, so it is not clipped */
+.close__word { overflow: visible; }
+/* from 1280 the kit holds the footer to one screen exactly, so on a short window (under about 760px) its close row
+   has less room than the h2, button and word need and the word lay over the links. Under 800px tall (the largest word,
+   186px, needs 781) it takes the kit's own rule from 640 to 1279 instead: one screen at least, growing with its content */
+@media (min-width: 1280px) and (max-height: 799px) {
+  footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  footer.closing > .wrap { flex: 1 0 auto; height: auto; }
+}
+
+/* touch sizes: the tabs, text links, the bar's name and the footer's links are 44px targets (the kit does
+   this under 640; a tablet is touch too); above that at least 24px */
+@media (max-width: 1023px) {
+  .nav__logo, .link { min-height: 44px; }
+  .footer ul:has(> li > a) { gap: 0; }
+  :is(.footer ul, .footer__legal) a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+}
+@media (min-width: 1024px) {
+  .nav__logo { min-height: 24px; }
+  :is(.footer ul, .footer__legal) a:not(.btn) { display: inline-flex; align-items: center; min-height: 24px; }
+}
+/* page text on a phone is 16px */
+@media (max-width: 639px) {
+  footer.footer .footer__col h3, footer .footer__col a, footer .footer__legal { font-size: 16px; }
+}
+
+/* a phone: the closing and the footer in one screen (SR-2): the gap between them and the top padding
+   one step closer, the heading still clear of the 56px bar */
+@media (max-width: 639px) {
+  footer.closing { padding-top: 72px; }
+  footer.closing > .wrap { row-gap: var(--s-5); }
+}
+/* there the close word and the footer's logo come out one size, one under the other: the footer's logo alone */
+@media (max-width: 599px) { .close__word { display: none; } }
+@media (max-width: 359px) { footer.closing { --hm: 2; } }
+
+/* under 360px a full-width button whose words are longer than the column (the Indonesian close, 32 characters) wraps
+   to a second line rather than run past the screen; a button that fits keeps its one line and its 44px */
+@media (max-width: 359px) {
+  :is(.section-head--split, .btn-row) > .btn { white-space: normal; height: auto; min-height: var(--btn-h); padding-block: var(--s-2); line-height: 1.3; text-align: center; }
+}
+
+/* the theme switch (theme.js): a nav link drawn as a button, its glyph on a desk with its words kept for screen readers,
+   its words beside the glyph in the phone menu (the menu's 56px row) */
+.nav__theme { border: 0; background: none; font: inherit; cursor: pointer; }
+.nav__theme > svg { width: 18px; height: 18px; flex: none; }
+@media (min-width: 1024px) { .nav__theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (max-width: 1023px) { .nav.is-open .nav__theme { gap: var(--s-3); justify-content: flex-start; } }
+
+/* the logos: supplied files (src/logos), the ink file on light and the white file on dark; a screen that is always dark
+   (data-theme="dark" on its root) takes the white one on both */
+.s-logo { display: inline-flex; flex: none; height: var(--h); }
+.s-logo > picture { display: block; height: 100%; }
+.s-logo > img, .s-logo > picture > img { display: block; width: auto; height: 100%; max-width: none; }
+.s-logo > .dk, [data-theme="dark"] .s-logo > .lt { display: none; }
+[data-theme="dark"] .s-logo > .dk { display: block; }
+/* the closing keeps its lit ground and ink words in the dark theme, so its logos stay the ink files there */
+[data-theme="dark"] footer .s-logo > .lt { display: block; } [data-theme="dark"] footer .s-logo > .dk { display: none; }
+.nav__logo .s-logo > img { height: 100%; }
+/* the close word is the logo's own word, a file: it spans the .wrap */
+.close__word .s-logo { display: block; width: 100%; height: auto; }
+.close__word .s-logo > img { width: 100%; height: auto; }
+
+/* a pause control: the running queue's (on the Volt page it stops every motion in the hero's frame), the Atrium LED's loop */
+.q-pause { position: absolute; z-index: 3; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px;
+  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); border-radius: 999px; background: var(--surface); color: var(--ink);
+  font: 500 14px/1 var(--font-text); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.q-pause:hover { border-color: color-mix(in oklab, var(--ink) 32%, transparent); }
+.q-pause:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.q-pause .q-i { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+
+/* the Station App: on a desk it fills what the heading leaves and its panes fade at their foot; under 1024px it is
+   drawn whole, its crop the frame round it (.q-crop: a fragment run out through its panel's edge, under a fade) */
+.q-crop { display: contents; }
+.q-crop > .q-app { flex: 1 1 0; min-height: 0; }
+@media (max-width: 1023px) {
+  .q-crop { display: flex; flex-direction: column; position: relative; margin-top: var(--s-7); overflow: hidden; background: var(--q-bg);
+    border: 1px solid var(--q-border); border-radius: var(--q-radius-lg); box-shadow: var(--q-shadow-lg); }
+  .q-crop > .q-app { flex: none; margin-top: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  .q-crop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--q-bg)); pointer-events: none; }
+}
+
+/* the legal line and its language link on one middle line (the link is 44px tall on a touch screen) */
+.footer__legal { align-items: center; }

@@ -1,4 +1,5 @@
 import Icon, { Badge } from './Icon.jsx'
+import Logo from './Logo.jsx'
 import { useFlip } from './motion.jsx'
 import { actions, hold, time, useQueue, waiting } from '../store.js'
 import { t } from '../copy.js'
@@ -51,8 +52,8 @@ function Charger({ c, clock, s }) {
     return (
       <article className="q-chg" data-status="failed">
         {head('Failed')}
-        <p className="q-chg__line q-chg__line--danger">Connector fault since 13:52</p>
-        <p className="q-chg__code">Code E-217</p>
+        <p className="q-chg__line q-chg__line--danger">Fault since 13:52</p>
+        <p className="q-chg__code">E-217 connector</p>
       </article>
     )
   }
@@ -76,8 +77,8 @@ export function StationApp() {
   return (
     <div className="ui ui-evq q q-app" data-live={s.live || undefined}>
       <header className="q-app__bar" lang={t.mock}>
-        <span className="q-app__brand"><span className="q-app__mark" aria-hidden="true"><Icon n="bolt" /></span>EVQ Station</span>
-        <span className="q-app__site">SPKLU Senayan · <span className="q-num">{time(s.clock)}</span></span>
+        <span className="q-app__brand"><Logo n="volt" h={26} /></span>
+        <span className="q-app__site">Station, SPKLU Sagara · <span className="q-num">{time(s.clock)}</span></span>
         <label className="q-switch q-mode" data-on={s.attendant || undefined}>
           <input type="checkbox" role="switch" checked={s.attendant} onChange={(e) => actions.setAttendant(e.target.checked)} />
           <span className="q-switch__track" aria-hidden="true" />

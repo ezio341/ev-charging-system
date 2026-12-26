@@ -2,12 +2,11 @@ import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import './evq-tokens.css'
 import './evq.css'
-import './page.css'
-import App from './App.jsx'
+import './site.css'
 
 // Committed synchronously: the kit's modules (system.js, motion.js, layout.js) run right after this one
 // and read the finished markup. No StrictMode: its double mount would hand them a second DOM.
-flushSync(() => createRoot(document.body).render(<App />))
+export const boot = (App) => flushSync(() => createRoot(document.body).render(<App />))
 
 // An in-page link a visitor clicks (or presses Enter on) glides to its section. Scoped to that activation: html keeps
 // the kit's scroll-behavior: auto, so every scripted scroll stays instant. It lands where the jump lands
