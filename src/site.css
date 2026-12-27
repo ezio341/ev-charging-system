@@ -8,12 +8,10 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* the nav has no button: its words end on the .wrap's right line (SR-6) */
 @media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
 
-/* the close word is set at .86 line height: its glyphs rise above the line box, so it is not clipped */
-.close__word { overflow: visible; }
-/* from 1280 the kit holds the footer to one screen exactly, so on a short window (under about 760px) its close row
-   has less room than the h2, button and word need and the word lay over the links. Under 800px tall (the largest word,
-   186px, needs 781) it takes the kit's own rule from 640 to 1279 instead: one screen at least, growing with its content */
-@media (min-width: 1280px) and (max-height: 799px) {
+/* from 1280 the kit holds the footer to one screen exactly, and the close word (a picture, up to 120px tall) would lie
+   over the links wherever the close row has less room than the h2, button and word need. So at every height it takes the
+   kit's own rule from 640 to 1279 instead: one screen at least, growing with its content */
+@media (min-width: 1280px) {
   footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
   footer.closing > .wrap { flex: 1 0 auto; height: auto; }
 }
@@ -67,9 +65,12 @@ html { scrollbar-color: color-mix(in srgb, var(--p-ink) 28%, transparent) transp
 /* the closing keeps its lit ground and ink words in the dark theme, so its logos stay the ink files there */
 [data-theme="dark"] footer .s-logo > .lt { display: block; } [data-theme="dark"] footer .s-logo > .dk { display: none; }
 .nav__logo .s-logo > img { height: 100%; }
-/* the close word is the logo's own word, a file: it spans the .wrap */
-.close__word .s-logo { display: block; width: 100%; height: auto; }
-.close__word .s-logo > img { width: 100%; height: auto; }
+/* the close word is the logo's own word, a file: it spans the .wrap up to half the file's pixels (--w), sharp on a 2x screen */
+.close__word .s-logo { display: block; width: 100%; max-width: calc(var(--w) * .5px); height: auto; }
+.close__word .s-logo > img, .close__word .s-logo > picture > img { width: 100%; height: auto; }
+/* on a desk that cap falls short of the .wrap's right line, so the word keeps to half the .wrap: past half, a picture runs
+   line to line (SR-6) */
+@media (min-width: 1280px) { .close__word .s-logo { max-width: min(50%, var(--w) * .5px); } }
 
 /* a pause control: the running queue's (on the Volt page it stops every motion in the hero's frame), the Atrium LED's loop */
 .q-pause { position: absolute; z-index: 3; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px;
